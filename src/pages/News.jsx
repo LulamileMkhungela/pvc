@@ -13,7 +13,7 @@ export default function News() {
 
   const openDayItem = campusId === 'mthatha' ? {
     tag: 'Event',
-    date: '12 April 2026',
+    date: '12 April 2027',
     title: 'Open Day at the Mthatha Campus',
     excerpt: 'Tour the Mthatha campus, meet our lecturers, see the learning environment and get help with applications. 09:00–14:00.',
     image: 'https://plainviewcollege.lovable.app/assets/open-day-1-CFE0JpHo.jpg',
@@ -38,7 +38,7 @@ export default function News() {
       tag: 'Shop',
       date: 'New',
       title: `Official ${campus.label} High School uniforms available online`,
-      excerpt: `Shop official ${brandName} uniforms, sportswear, matric wear and stationery for the ${campus.label} campus. Pay securely with Yoco or choose cash on delivery / pay at school.`,
+      excerpt: `Shop official ${brandName} uniforms, sportswear, matric wear and stationery for the ${campus.label} campus. Pay securely with Yoco or choose cash or card on delivery / pay at school.`,
       image: '/images/hero/shop-uniform.jpg',
       fallback: '/images/hero/shop-uniform.jpg',
       link: '/shop',
@@ -46,7 +46,7 @@ export default function News() {
     },
     {
       tag: 'Finance',
-      date: '2026',
+      date: '2027',
       title: 'Capitec education finance support',
       excerpt: 'Plainview has a Capitec banking/education finance partnership. Eligible families can explore education finance options (subject to approval and terms).',
       image: 'https://plainviewcollege.lovable.app/assets/capitec-partners-DYAxcRsj.jpg',
@@ -56,7 +56,7 @@ export default function News() {
     },
     {
       tag: 'Campus',
-      date: '2026',
+      date: '2027',
       title: `${campus.label} campus — supporting every learner`,
       excerpt: `Plainview High School at ${campus.label} offers CAPS-aligned learning, caring educators and a safe environment for Grades 8–12.`,
       image: '/images/hero/about-community.jpg',
@@ -67,8 +67,8 @@ export default function News() {
   ] : [
     {
       tag: 'Admissions',
-      date: '2026',
-      title: `2026 registrations open at ${campus.label} campus`,
+      date: '2027',
+      title: `2027 registrations open at ${campus.label} campus`,
       excerpt: `Secure your seat for Business, Engineering, IT, learnerships and skills programmes at the ${campus.label} campus. Limited space available.`,
       image: collegeCampusImg,
       fallback: collegeCampusFallback,
@@ -78,7 +78,7 @@ export default function News() {
     ...(openDayItem ? [openDayItem] : []),
     {
       tag: 'College',
-      date: '2026',
+      date: '2027',
       title: 'Business & Engineering (N4–N6) programmes',
       excerpt: `Apply for Business (18 months) or Engineering (9 months) at the ${campus.label} campus. Accredited, practical and career-focused.`,
       image: '/images/hero/college-workshop.jpg',
@@ -88,7 +88,7 @@ export default function News() {
     },
     {
       tag: 'Finance',
-      date: '2026',
+      date: '2027',
       title: 'Capitec education finance partnership',
       excerpt: 'Get up to R500,000 education finance with up to 84 months to repay through our Capitec banking partner (subject to approval and terms).',
       image: 'https://plainviewcollege.lovable.app/assets/capitec-partners-DYAxcRsj.jpg',
@@ -98,7 +98,7 @@ export default function News() {
     },
     {
       tag: 'Online Learning',
-      date: '2026',
+      date: '2027',
       title: 'Cisco-aligned IT classes available online',
       excerpt: 'Study IT from anywhere in South Africa with practical labs and industry-recognised Cisco Networking Academy learning.',
       image: '/images/hero/online-learning.jpg',
@@ -110,7 +110,7 @@ export default function News() {
       tag: 'Shop',
       date: 'New',
       title: `Official ${campus.label} College essentials available online`,
-      excerpt: `Shop official ${brandName} apparel, stationery and study essentials for the ${campus.label} campus. Pay with Yoco, cash on delivery, or at school.`,
+      excerpt: `Shop official ${brandName} apparel, stationery and study essentials for the ${campus.label} campus. Pay with Yoco, cash or card on delivery, or at school.`,
       image: '/images/hero/shop-uniform.jpg',
       fallback: '/images/hero/shop-uniform.jpg',
       link: '/shop',
@@ -118,7 +118,7 @@ export default function News() {
     },
     {
       tag: 'Learnerships',
-      date: '2026',
+      date: '2027',
       title: 'Learnerships & skills development',
       excerpt: `Practical learnership and skills programmes to build workplace readiness. Contact admissions at the ${campus.label} campus for current opportunities.`,
       image: '/images/hero/about-community.jpg',

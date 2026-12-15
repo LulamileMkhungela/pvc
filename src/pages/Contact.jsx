@@ -19,13 +19,33 @@ export default function Contact() {
   async function handleSubmit(e) {
     e.preventDefault();
     setError(''); setSuccess('');
-    if (!form.name.trim() || !form.email.trim() || !form.message.trim()) {
+    const name = form.name.trim();
+    const email = form.email.trim();
+    const message = form.message.trim();
+    const phone = form.phone.trim();
+    if (!name || !email || !message) {
       setError('Please fill in your name, email and message.');
+      return;
+    }
+    if (name.length < 2 || /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(name) || (name.match(/[A-Za-zÀ-ÿ]/g) || []).length < 2) {
+      setError('Please enter your full name (letters only).');
+      return;
+    }
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+      setError('Please enter a valid email address (e.g. name@example.com).');
+      return;
+    }
+    if (phone && (phone.replace(/\D/g, '').length < 7 || phone.replace(/\D/g, '').length > 15)) {
+      setError('Please enter a valid phone number.');
+      return;
+    }
+    if (message.length < 10) {
+      setError('Please add a bit more detail to your message (at least 10 characters).');
       return;
     }
     setSubmitting(true);
     try {
-      const res = await post('/api/contact', { ...form, campus: campusId, division });
+      const res = await post('/api/contact', { ...form, name, email, phone, message, campus: campusId, division });
       setSuccess(res.message || 'Message sent.');
       setForm(initial);
     } catch (err) {
@@ -122,16 +142,16 @@ export default function Contact() {
               <form onSubmit={handleSubmit}>
                 <div className="field">
                   <label className="field-label" htmlFor="cname">Full name <span className="req">*</span></label>
-                  <input id="cname" value={form.name} onChange={e=>set('name', e.target.value)} required placeholder="Your full name" />
+                  <input id="cname" value={form.name} onChange={e=>set('name', e.target.value)} required minLength={2} maxLength={80} autoComplete="name" placeholder="Your full name" />
                 </div>
                 <div className="field-row">
                   <div className="field">
                     <label className="field-label" htmlFor="cemail">Email address <span className="req">*</span></label>
-                    <input id="cemail" type="email" value={form.email} onChange={e=>set('email', e.target.value)} required placeholder="you@example.com" />
+                    <input id="cemail" type="email" value={form.email} onChange={e=>set('email', e.target.value)} required maxLength={160} autoComplete="email" placeholder="you@example.com" />
                   </div>
                   <div className="field">
                     <label className="field-label" htmlFor="cphone">Phone number</label>
-                    <input id="cphone" type="tel" value={form.phone} onChange={e=>set('phone', e.target.value)} placeholder="e.g. 079 123 4567" />
+                    <input id="cphone" type="tel" value={form.phone} onChange={e=>set('phone', e.target.value)} minLength={7} maxLength={20} autoComplete="tel" placeholder="e.g. 079 123 4567" />
                   </div>
                 </div>
                 <div className="field">
@@ -147,7 +167,7 @@ export default function Contact() {
                 </div>
                 <div className="field">
                   <label className="field-label" htmlFor="cmessage">Message <span className="req">*</span></label>
-                  <textarea id="cmessage" value={form.message} onChange={e=>set('message', e.target.value)} required placeholder="How can we help you?" rows={6} />
+                  <textarea id="cmessage" value={form.message} onChange={e=>set('message', e.target.value)} required minLength={10} maxLength={4000} placeholder="How can we help you?" rows={6} />
                 </div>
                 <button type="submit" className="btn btn-primary" disabled={submitting}>
                   {submitting ? 'Sending...' : 'Send Message'}

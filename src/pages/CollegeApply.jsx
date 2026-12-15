@@ -76,10 +76,20 @@ export default function CollegeApply() {
   const fullName = `${form.firstName} ${form.surname}`.trim();
   const paymentReference = fullName || 'Plainview application';
 
+  function isValidPersonName(v) {
+    const s = String(v || '').trim();
+    if (s.length < 2 || s.length > 60) return false;
+    if ((s.match(/[A-Za-zÀ-ÿ]/g) || []).length < 2) return false;
+    if (/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(s)) return false;
+    return /^[A-Za-zÀ-ÿ' .-]+$/.test(s);
+  }
+
   function validate() {
     const e = {};
     if (!form.surname.trim()) e.surname = 'Surname is required.';
+    else if (!isValidPersonName(form.surname)) e.surname = 'Enter a valid surname (letters only).';
     if (!form.firstName.trim()) e.firstName = 'First name is required.';
+    else if (!isValidPersonName(form.firstName)) e.firstName = 'Enter a valid first name (letters only).';
     if (!form.idNumber.trim()) e.idNumber = 'ID/passport number is required.';
     else if (!isValidIdOrPassport(form.idNumber)) e.idNumber = 'Enter a valid 13-digit South African ID number or passport number.';
     if (form.dateOfBirth) {
@@ -186,7 +196,7 @@ export default function CollegeApply() {
       <section className="page-hero">
         <div className="container">
           <div className="breadcrumb"><Link to="/">Home</Link><span className="sep">/</span><Link to="/apply">Apply</Link><span className="sep">/</span><span className="current">College Application</span></div>
-          <p className="section-label">College Applications 2026</p>
+          <p className="section-label">College Applications 2027</p>
           <h1>College Application</h1>
           <p>Complete the form below. Upload your documents and we’ll check them automatically before you submit.</p>
         </div>

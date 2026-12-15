@@ -80,7 +80,7 @@ export default function OrderConfirmation() {
     ? 'Yoco (Online payment)'
     : order.paymentMethod === 'pay_at_school'
     ? 'Pay at school (card or cash) on collection'
-    : 'Cash on delivery';
+    : 'Cash or card on delivery';
   const paymentStatusLabel = order.paymentStatus === 'pay-on-delivery'
     ? (isPayAtSchool ? 'Pay at school on collection' : 'Pay on delivery/collection')
     : order.paymentStatus;
@@ -150,7 +150,7 @@ export default function OrderConfirmation() {
                   <>
                     <div className="order-next-step"><span className="step-num">1</span><span>We confirm your order and prepare your items.</span></div>
                     <div className="order-next-step"><span className="step-num">2</span><span>{order.delivery.method === 'collection' ? `We’ll notify you when it’s ready for collection at the ${campus.label} campus.` : 'We arrange delivery to your address.'}</span></div>
-                    <div className="order-next-step"><span className="step-num">3</span><span>Pay in cash when you {order.delivery.method === 'collection' ? 'collect' : 'receive'} your order.</span></div>
+                    <div className="order-next-step"><span className="step-num">3</span><span>Pay with cash or card when you {order.delivery.method === 'collection' ? 'collect' : 'receive'} your order.</span></div>
                   </>
                 )}
                 {paid && (

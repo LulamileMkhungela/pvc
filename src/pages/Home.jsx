@@ -445,7 +445,7 @@ export default function Home() {
             <div className="split-feature reverse">
               <div className="split-feature-content">
                 <p className="section-label">Save the date</p>
-                <h2 className="section-heading">Open Day — 12 April 2026</h2>
+                <h2 className="section-heading">Open Day — 12 April 2027</h2>
                 <p className="section-lead" style={{ marginTop: '14px' }}>
                   Tour the Mthatha Campus, meet our lecturers, see the learning environment and apply on the spot. <strong>09:00–14:00</strong> at the Mthatha Campus.
                 </p>
@@ -476,7 +476,7 @@ export default function Home() {
             <p className="section-lead">
               {isHighSchool
                 ? `Apply for Grades 8–12 at the ${campus.label} campus. Our team is ready to help.`
-                : `Apply for second semester 2026 at the ${campus.label} campus. Our admissions team is ready to help.`}
+                : `Apply for 2027 at the ${campus.label} campus. Our admissions team is ready to help.`}
             </p>
           </div>
           <div className="cta-actions">

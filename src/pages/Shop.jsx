@@ -1,4 +1,4 @@
-import React, { useEffect, useMemo, useState } from 'react';
+import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { Link, useSearchParams } from 'react-router-dom';
 import { get } from '../utils/api.js';
 import ProductCard from '../components/ProductCard.jsx';
@@ -21,16 +21,76 @@ function matchesFilter(product, filter) {
   return true;
 }
 
+const SECTION_IDS = ['uniform', 'stationery', 'accessories'];
+
 export default function Shop() {
   const { campusId, campus, division, isHighSchool, divisionLabel, brandName, contact, setCampus, setDivision } = useSchool();
   const [searchParams, setSearchParams] = useSearchParams();
   const [products, setProducts] = useState([]);
   const [loading, setLoading] = useState(true);
   const [q, setQ] = useState(searchParams.get('q') || '');
-  const filter = searchParams.get('type') || 'all';
+  const [activeFilter, setActiveFilter] = useState('all');
   const sort = searchParams.get('sort') || 'price-asc';
 
+  const sectionRefs = useRef({});
+  const stickyRef = useRef(null);
+  const sentinelRef = useRef(null);
+  const isClickScrolling = useRef(false);
+  const [stickyTop, setStickyTop] = useState(86);
+  const [isStuck, setIsStuck] = useState(false);
+  const [barHeight, setBarHeight] = useState(0);
+
+  useEffect(() => {
+    function update() {
+      const h = document.querySelector('.site-header')?.getBoundingClientRect().height || 84;
+      setStickyTop(Math.round(h));
+    }
+    update();
+    window.addEventListener('resize', update);
+    return () => window.removeEventListener('resize', update);
+  }, []);
+
+  useEffect(() => {
+    const sentinel = sentinelRef.current;
+    if (!sentinel) return;
+    const onScroll = () => {
+      const headerH = document.querySelector('.site-header')?.getBoundingClientRect().height || 84;
+      const sentinelTop = sentinel.getBoundingClientRect().top;
+      const page = document.querySelector('.shop-page');
+      const pageBottom = page ? page.getBoundingClientRect().bottom : 99999;
+      const barH = stickyRef.current?.offsetHeight || 64;
+      const shouldStick = sentinelTop <= headerH && pageBottom > headerH + barH + 40;
+      setIsStuck(shouldStick);
+      if (stickyRef.current) setBarHeight(stickyRef.current.offsetHeight);
+    };
+    onScroll();
+    window.addEventListener('scroll', onScroll, { passive: true });
+    window.addEventListener('resize', onScroll);
+    return () => {
+      window.removeEventListener('scroll', onScroll);
+      window.removeEventListener('resize', onScroll);
+    };
+  }, [loading]);
+
   useEffect(() => { setQ(searchParams.get('q') || ''); }, [searchParams]);
+
+  // If landing with ?type=..., scroll to that section once products load
+  useEffect(() => {
+    if (loading) return;
+    const t = searchParams.get('type');
+    if (t && SECTION_IDS.includes(t)) {
+      setTimeout(() => {
+        const el = sectionRefs.current[t];
+        if (el) {
+          const headerH = document.querySelector('.site-header')?.getBoundingClientRect().height || 84;
+          const barH = stickyRef.current?.offsetHeight || 64;
+          const y = el.getBoundingClientRect().top + window.scrollY - (headerH + barH + 20);
+          window.scrollTo({ top: Math.max(0, y), behavior: 'smooth' });
+          setActiveFilter(t);
+        }
+      }, 100);
+    }
+  }, [loading, searchParams]);
 
   useEffect(() => {
     let alive = true;
@@ -38,8 +98,6 @@ export default function Shop() {
       setLoading(true);
       try {
         const params = new URLSearchParams({ school: division, branch: campusId, sort, limit: '200' });
-        const qParam = searchParams.get('q');
-        if (qParam) params.set('q', qParam);
         const res = await get(`/api/products?${params.toString()}`);
         if (!alive) return;
         setProducts(res.products || []);
@@ -52,15 +110,90 @@ export default function Shop() {
     }
     load();
     return () => { alive = false; };
-  }, [campusId, division, sort, searchParams]);
+  }, [campusId, division, sort]);
 
-  const visible = useMemo(() => products.filter(p => matchesFilter(p, filter)), [products, filter]);
+  // Keep URL in sync (shareable) without triggering a refetch.
+  useEffect(() => {
+    const t = window.setTimeout(() => {
+      const p = new URLSearchParams(searchParams);
+      if (q.trim()) p.set('q', q.trim()); else p.delete('q');
+      if (p.toString() !== searchParams.toString()) setSearchParams(p, { replace: true });
+    }, 250);
+    return () => window.clearTimeout(t);
+  }, [q]); // eslint-disable-line react-hooks/exhaustive-deps
 
-  function setFilter(next) {
-    const p = new URLSearchParams(searchParams);
-    if (next === 'all') p.delete('type'); else p.set('type', next);
-    setSearchParams(p);
+  // All products matching the search (not the category pill) — we group them into sections
+  const searched = useMemo(() => {
+    const qParam = (q || '').trim().toLowerCase();
+    if (!qParam) return products;
+    return products.filter(p =>
+      (p.name || '').toLowerCase().includes(qParam) ||
+      (p.categoryLabel || '').toLowerCase().includes(qParam) ||
+      (p.subcategory || '').toLowerCase().includes(qParam) ||
+      (p.description || '').toLowerCase().includes(qParam)
+    );
+  }, [products, q]);
+
+  const grouped = useMemo(() => {
+    return SECTION_IDS.map(id => ({
+      id,
+      label: FILTERS.find(f => f.id === id)?.label || id,
+      items: searched.filter(p => matchesFilter(p, id)),
+    })).filter(g => g.items.length > 0);
+  }, [searched]);
+
+  // Update active pill based on scroll position
+  useEffect(() => {
+    if (loading) return;
+    function onScroll() {
+      if (isClickScrolling.current) return;
+      const headerH = document.querySelector('.site-header')?.getBoundingClientRect().height || 84;
+      const barH = stickyRef.current?.offsetHeight || 64;
+      const offset = headerH + barH + 24;
+      let current = 'all';
+      for (const id of SECTION_IDS) {
+        const el = sectionRefs.current[id];
+        if (!el) continue;
+        const rect = el.getBoundingClientRect();
+        if (rect.top <= offset && rect.bottom > offset) {
+          current = id;
+        }
+      }
+      const first = SECTION_IDS.map(id => sectionRefs.current[id]).find(Boolean);
+      if (first && first.getBoundingClientRect().top > offset + 40) {
+        current = 'all';
+      }
+      setActiveFilter(current);
+    }
+    window.addEventListener('scroll', onScroll, { passive: true });
+    onScroll();
+    return () => window.removeEventListener('scroll', onScroll);
+  }, [loading, grouped]);
+
+  function scrollToSection(id) {
+    setActiveFilter(id);
+    const headerH = document.querySelector('.site-header')?.getBoundingClientRect().height || 84;
+    const barH = stickyRef.current?.offsetHeight || 64;
+    const offset = headerH + barH + 20;
+    if (id === 'all') {
+      isClickScrolling.current = true;
+      const sentinel = sentinelRef.current;
+      const target = sentinel || stickyRef.current;
+      if (target) {
+        const y = target.getBoundingClientRect().top + window.scrollY - headerH - 8;
+        window.scrollTo({ top: Math.max(0, y), behavior: 'smooth' });
+      }
+      window.setTimeout(() => { isClickScrolling.current = false; }, 400);
+      return;
+    }
+    const el = sectionRefs.current[id];
+    if (!el) return;
+    isClickScrolling.current = true;
+    const y = el.getBoundingClientRect().top + window.scrollY - offset;
+    window.scrollTo({ top: Math.max(0, y), behavior: 'smooth' });
+    window.setTimeout(() => { isClickScrolling.current = false; }, 500);
   }
+
   function onSearchSubmit(e) {
     e.preventDefault();
     const p = new URLSearchParams(searchParams);
@@ -117,29 +250,30 @@ export default function Shop() {
         </div>
       </div>
 
-      <section className="shop-section">
+      <div ref={sentinelRef} style={{ height: 1, marginTop: -1 }} aria-hidden="true" />
+      {isStuck && <div style={{ height: barHeight }} aria-hidden="true" />}
+      <div
+        className={`shop-sticky-filters ${isStuck ? 'is-stuck is-fixed' : ''}`}
+        ref={stickyRef}
+        style={isStuck
+          ? { position: 'fixed', top: stickyTop, left: 0, right: 0, zIndex: 95 }
+          : { top: stickyTop }}
+      >
         <div className="container">
-          <div className="shop-section-header">
-            <div>
-              <p className="section-label">Shop</p>
-              <h2 className="section-heading">Find what you need.</h2>
-            </div>
-          </div>
-
           <div className="shop-filters-row">
             <div className="filter-pills" aria-label="Filter products">
               {FILTERS.map(f => (
                 <button
                   key={f.id}
                   type="button"
-                  className={`filter-pill ${filter === f.id ? 'active' : ''}`}
-                  onClick={() => setFilter(f.id)}
+                  className={`filter-pill ${activeFilter === f.id ? 'active' : ''}`}
+                  onClick={() => scrollToSection(f.id)}
                 >
                   {f.label}
                 </button>
               ))}
             </div>
-            <form className="shop-search" onSubmit={onSearchSubmit}>
+            <form className="shop-search shop-search-inline" onSubmit={onSearchSubmit}>
               <span className="search-icon"><IconSearch size={18} /></span>
               <input
                 type="search"
@@ -150,18 +284,43 @@ export default function Shop() {
               />
             </form>
           </div>
+        </div>
+      </div>
+
+      <section className="shop-section">
+        <div className="container">
+          <div className="shop-section-header">
+            <div>
+              <p className="section-label">Shop</p>
+              <h2 className="section-heading">Find what you need.</h2>
+            </div>
+          </div>
 
           {loading ? (
             <div style={{ padding: '40px 0', color: 'var(--ink-500)' }}>Loading products...</div>
-          ) : visible.length === 0 ? (
+          ) : grouped.length === 0 ? (
             <div className="cart-empty">
               <h2>No items found</h2>
               <p>Try a different filter, or switch campus/school.</p>
-              <button className="btn btn-primary" type="button" onClick={() => { setFilter('all'); setSearchParams(new URLSearchParams()); }}>Clear filters</button>
+              <button className="btn btn-primary" type="button" onClick={() => { setQ(''); setSearchParams(new URLSearchParams()); setActiveFilter('all'); }}>Clear filters</button>
             </div>
           ) : (
-            <div className="product-grid">
-              {visible.map(p => <ProductCard key={p.id} product={p} />)}
+            <div className="shop-category-sections">
+              {grouped.map(group => (
+                <div
+                  key={group.id}
+                  id={`shop-section-${group.id}`}
+                  className="shop-category-section"
+                  ref={(el) => { sectionRefs.current[group.id] = el; }}
+                >
+                  <div className="shop-category-section-header">
+                    <h3>{group.label}</h3>
+                  </div>
+                  <div className="product-grid">
+                    {group.items.map(p => <ProductCard key={p.id} product={p} />)}
+                  </div>
+                </div>
+              ))}
             </div>
           )}
         </div>
@@ -171,11 +330,18 @@ export default function Shop() {
         <div className="container shop-help-banner-inner">
           <div>
             <p className="section-label light">Need help?</p>
-            <h2>Not sure what to buy?</h2>
-            <p>We can help you choose the right size and items for the {campus.label} campus. WhatsApp us or visit the campus.</p>
+            <h2>Didn't get what you're looking for?</h2>
+            <p>Send us a message on WhatsApp and tell us what you need for {brandName} ({campus.label} campus) — we’ll help you.</p>
           </div>
           <div className="shop-help-actions">
-            <a href={contact.whatsappLink} target="_blank" rel="noreferrer" className="btn btn-gold">WhatsApp Us</a>
+            <a
+              href={`${contact.whatsappLink}?text=${encodeURIComponent(`Hi, I'm looking for an item on the ${brandName} ${campus.label} shop. I need: `)}`}
+              target="_blank"
+              rel="noreferrer"
+              className="btn btn-gold"
+            >
+              Message us on WhatsApp
+            </a>
             <Link to="/contact" className="btn btn-outline-white">Contact Us</Link>
           </div>
         </div>

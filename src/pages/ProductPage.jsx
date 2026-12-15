@@ -237,7 +237,7 @@ export default function ProductPage() {
             <div className="product-perks">
               <div className="product-perk">
                 <IconStore />
-                <div><strong>Collect at {campus.label} campus</strong><span>Free collection. You can pay at school with your bank card or cash when you collect.</span></div>
+                <div><strong>Collect at {campus.label} campus</strong><span>Free collection. Ready in 3 business days (Mon–Fri). You can pay at school with your bank card or cash when you collect.</span></div>
               </div>
               <div className="product-perk">
                 <IconShield />
@@ -268,7 +268,7 @@ export default function ProductPage() {
                 </button>
                 {openAcc.delivery && (
                   <div className="accordion-content">
-                    <p><strong>Campus collection ({campus.label}):</strong> Free. Choose campus collection at checkout and we’ll notify you when it’s ready. You can pay at school with your bank card or cash when you collect.</p>
+                    <p><strong>Campus collection ({campus.label}):</strong> Free. Choose campus collection at checkout and select a collection date (ready in 3 business days, Monday–Friday). We’ll notify you when it’s ready. You can pay at school with your bank card or cash when you collect.</p>
                     <p style={{ marginTop: '10px' }}><strong>Delivery:</strong> Available to your address. Orders over R1,500 qualify for free delivery. Orders under R1,500 have a flat R120 delivery fee.</p>
                   </div>
                 )}

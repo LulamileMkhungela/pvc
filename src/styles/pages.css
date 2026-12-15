@@ -475,3 +475,29 @@
   }
   .split-feature-media img { min-height: 240px; }
 }
+
+/* Fees table */
+.fees-table {
+  width: 100%;
+  border-collapse: collapse;
+  min-width: 720px;
+  font-size: 14px;
+}
+.fees-table th,
+.fees-table td {
+  text-align: left;
+  padding: 12px 10px;
+  border-bottom: 1px solid var(--line);
+  vertical-align: top;
+}
+.fees-table th {
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--ink-500);
+  background: #f8f9fb;
+}
+.fees-table td { color: var(--ink-700); }
+.fees-table td strong { color: var(--ink-900); }
+.fees-table tbody tr:hover { background: #fafbfc; }

@@ -75,6 +75,28 @@ const insertSubmission = db.prepare(`
 function money(cents) {
   return `R ${(cents / 100).toFixed(2)}`;
 }
+function isValidEmail(v) {
+  return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(String(v || '').trim());
+}
+function isValidPhone(v) {
+  const digits = String(v || '').replace(/\D/g, '');
+  return digits.length >= 7 && digits.length <= 15;
+}
+function isValidPersonName(v) {
+  const s = String(v || '').trim();
+  if (s.length < 2 || s.length > 80) return false;
+  if (!/[A-Za-zÀ-ÿ' -]/.test(s)) return false;
+  // reject if it looks like an email
+  if (/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(s)) return false;
+  // reject if mostly digits
+  const letters = (s.match(/[A-Za-zÀ-ÿ]/g) || []).length;
+  if (letters < 2) return false;
+  // reject obvious test gibberish with no vowels/spaces and very short patterns? keep lenient.
+  return true;
+}
+function cleanStr(v, max = 200) {
+  return String(v || '').trim().slice(0, max);
+}
 function makeRef() {
   const d = new Date();
   const ymd = d.toISOString().slice(0, 10).replace(/-/g, '');
@@ -345,19 +367,29 @@ app.post('/api/orders', (req, res) => {
       }
     }
 
-    // Collection date: required for collection, must be at least 4 days from today
+    // Collection date: required for collection, must be at least 3 business days from today (Mon-Fri)
     let collectionDate = null;
     if (method === 'collection') {
       const rawDate = String(delivery?.collectionDate || '').trim();
       const minDate = new Date();
       minDate.setHours(0,0,0,0);
-      minDate.setDate(minDate.getDate() + 4);
+      let added = 0;
+      while (added < 3) {
+        minDate.setDate(minDate.getDate() + 1);
+        const day = minDate.getDay();
+        if (day !== 0 && day !== 6) added++;
+      }
       const minIso = minDate.toISOString().slice(0,10);
       if (!rawDate || !/^\d{4}-\d{2}-\d{2}$/.test(rawDate)) {
         return res.status(400).json({ error: 'Please select a collection date.' });
       }
+      const picked = new Date(rawDate + 'T00:00:00');
+      const pickedDay = picked.getDay();
+      if (pickedDay === 0 || pickedDay === 6) {
+        return res.status(400).json({ error: 'Please select a weekday (Monday to Friday). Saturday and Sunday are not available for collection.' });
+      }
       if (rawDate < minIso) {
-        return res.status(400).json({ error: `Collection date must be on or after ${minIso} (4 days from today).` });
+        return res.status(400).json({ error: `Collection date must be on or after ${minIso} (3 business days from today).` });
       }
       collectionDate = rawDate;
     }
@@ -683,13 +715,26 @@ app.post('/api/contact', (req, res) => {
   if (!name || !email || !message) {
     return res.status(400).json({ error: 'Please fill in your name, email and message.' });
   }
+  if (!isValidPersonName(name)) {
+    return res.status(400).json({ error: 'Please enter your full name (letters only).' });
+  }
+  if (!isValidEmail(email)) {
+    return res.status(400).json({ error: 'Please enter a valid email address (e.g. name@example.com).' });
+  }
+  if (phone && !isValidPhone(phone)) {
+    return res.status(400).json({ error: 'Please enter a valid phone number.' });
+  }
+  const msg = cleanStr(message, 4000);
+  if (msg.length < 10) {
+    return res.status(400).json({ error: 'Please enter a bit more detail in your message (at least 10 characters).' });
+  }
   const id = nanoid(10);
   insertSubmission.run(id, 'contact', new Date().toISOString(), JSON.stringify({
-    name: String(name).slice(0, 120),
-    email: String(email).slice(0, 160),
-    phone: String(phone || '').slice(0, 40),
-    subject: String(subject || 'General enquiry').slice(0, 160),
-    message: String(message).slice(0, 4000),
+    name: cleanStr(name, 120),
+    email: cleanStr(email, 160).toLowerCase(),
+    phone: cleanStr(phone || '', 40),
+    subject: cleanStr(subject || 'General enquiry', 160),
+    message: msg,
   }));
   console.log(`[contact] ${id} from ${email}`);
   res.json({ ok: true, id, message: 'Thank you — your message has been received. We will get back to you within 1-2 working days.' });
@@ -699,16 +744,47 @@ app.post('/api/applications', (req, res) => {
   const payload = req.body || {};
   const { applicationType, firstName, surname, email, phone } = payload;
   if (!applicationType || !firstName || !surname || !email || !phone) {
-    return res.status(400).json({ error: 'Please complete the required fields (name, email, phone).' });
+    return res.status(400).json({ error: 'Please complete the required fields (name, surname, email, phone).' });
+  }
+  if (!isValidPersonName(firstName)) {
+    return res.status(400).json({ error: 'Please enter a valid first name (letters only).' });
+  }
+  if (!isValidPersonName(surname)) {
+    return res.status(400).json({ error: 'Please enter a valid surname (letters only).' });
+  }
+  if (!isValidEmail(email)) {
+    return res.status(400).json({ error: 'Please enter a valid email address (e.g. name@example.com).' });
+  }
+  if (!isValidPhone(phone)) {
+    return res.status(400).json({ error: 'Please enter a valid phone number.' });
+  }
+  // Basic ID number validation when provided (SA ID is 13 digits)
+  const idNumber = cleanStr(payload.idNumber || payload.id_number || '', 20);
+  if (idNumber && !/^\d{13}$/.test(idNumber.replace(/\s/g, ''))) {
+    // allow passport-like values but reject obvious junk
+    const digits = idNumber.replace(/\D/g,'');
+    if (digits.length > 0 && digits.length < 6) {
+      return res.status(400).json({ error: 'Please enter a valid ID/passport number.' });
+    }
   }
   const id = nanoid(10);
   const ref = `APP-${new Date().toISOString().slice(0,10).replace(/-/g,'')}-${nanoid(5).toUpperCase()}`;
+  // Sanitise payload strings
+  const safe = {};
+  for (const [k, v] of Object.entries(payload)) {
+    if (typeof v === 'string') safe[k] = cleanStr(v, 500);
+    else if (typeof v === 'number' || typeof v === 'boolean' || v === null) safe[k] = v;
+    else if (Array.isArray(v)) safe[k] = v.slice(0, 50).map(x => typeof x === 'string' ? cleanStr(x, 200) : x);
+    else if (typeof v === 'object' && v !== null) {
+      safe[k] = Object.fromEntries(Object.entries(v).slice(0, 50).map(([kk,vv]) => [cleanStr(kk,60), typeof vv === 'string' ? cleanStr(vv, 500) : vv]));
+    }
+  }
   insertSubmission.run(id, 'application', new Date().toISOString(), JSON.stringify({
     ref,
-    ...payload,
+    ...safe,
     submittedAt: new Date().toISOString(),
   }));
-  console.log(`[application] ${ref} (${applicationType}) from ${email}`);
+  console.log(`[application] ${ref} (${applicationType}) from ${cleanStr(email,160)}`);
   res.json({
     ok: true,
     ref,
