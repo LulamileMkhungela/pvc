@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 800" width="800" height="800" role="img" aria-label="sports-socks">
+  
+  
+  <defs>
+    <pattern id="african-sports-socks" x="0" y="0" width="40" height="40" patternUnits="userSpaceOnUse">
+      <path d="M20 0 L40 20 L20 40 L0 20 Z" fill="none" stroke="#1F3A6E" stroke-width="0.5" opacity="0.07"/>
+      <path d="M20 8 L32 20 L20 32 L8 20 Z" fill="none" stroke="#E3A926" stroke-width="0.4" opacity="0.08"/>
+    </pattern>
+    <pattern id="dots-sports-socks" x="0" y="0" width="20" height="20" patternUnits="userSpaceOnUse">
+      <circle cx="2" cy="2" r="1" fill="#1F3A6E" opacity="0.04"/>
+    </pattern>
+  </defs>
+  <rect width="800" height="800" fill="#FAF7F2"/>
+  <rect width="800" height="800" fill="url(#african-sports-socks)"/>
+  <rect width="800" height="800" fill="url(#dots-sports-socks)"/>
+  <rect x="28" y="28" width="744" height="744" rx="18" fill="none" stroke="#1F3A6E" stroke-width="1.5" opacity="0.12"/>
+  <rect x="36" y="36" width="728" height="728" rx="14" fill="none" stroke="#E3A926" stroke-width="1" opacity="0.2"/>
+  <g transform="translate(36,36) rotate(0)"><path d="M0 0 L50 0 L50 6 L6 6 L6 50 L0 50 Z" fill="#1F3A6E" opacity="0.25"/><path d="M14 14 L14 34 M14 14 L34 14" fill="none" stroke="#E3A926" stroke-width="1.5" opacity="0.6"/></g><g transform="translate(764,36) rotate(90)"><path d="M0 0 L50 0 L50 6 L6 6 L6 50 L0 50 Z" fill="#1F3A6E" opacity="0.25"/><path d="M14 14 L14 34 M14 14 L34 14" fill="none" stroke="#E3A926" stroke-width="1.5" opacity="0.6"/></g><g transform="translate(764,764) rotate(180)"><path d="M0 0 L50 0 L50 6 L6 6 L6 50 L0 50 Z" fill="#1F3A6E" opacity="0.25"/><path d="M14 14 L14 34 M14 14 L34 14" fill="none" stroke="#E3A926" stroke-width="1.5" opacity="0.6"/></g><g transform="translate(36,764) rotate(270)"><path d="M0 0 L50 0 L50 6 L6 6 L6 50 L0 50 Z" fill="#1F3A6E" opacity="0.25"/><path d="M14 14 L14 34 M14 14 L34 14" fill="none" stroke="#E3A926" stroke-width="1.5" opacity="0.6"/></g>
+  <g transform="translate(400,72)"><rect x="-120" y="-18" width="240" height="36" rx="18" fill="#1F3A6E" opacity="0.06"/><text x="0" y="6" font-family="Georgia, 'Times New Roman', serif" font-size="13" letter-spacing="5" fill="#1F3A6E" text-anchor="middle" font-weight="700">PLAINVIEW COLLEGE</text></g>
+  <text x="400" y="740" font-family="Georgia, 'Times New Roman', serif" font-size="12" letter-spacing="4" fill="#1F3A6E" text-anchor="middle" opacity="0.45">MTHATHA · JOHANNESBURG · SOUTH AFRICA</text>
+  <g transform="translate(400,758)"><line x1="-60" y1="0" x2="-10" y2="0" stroke="#E3A926" stroke-width="1" opacity="0.6"/><polygon points="0,-4 4,0 0,4 -4,0" fill="#E3A926" opacity="0.7"/><line x1="10" y1="0" x2="60" y2="0" stroke="#E3A926" stroke-width="1" opacity="0.6"/></g>
+  
+  <ellipse cx="300" cy="610" rx="90" ry="18" fill="#000" opacity="0.07"/> <ellipse cx="520" cy="630" rx="90" ry="18" fill="#000" opacity="0.07"/>
+  <g transform="translate(290,390)">
+    <path d="M-45 -170 L45 -170 L55 60 L125 105 L135 165 L80 195 L15 170 L-30 80 L-45 -170 Z" fill="#F6F6F6" stroke="#D8D8D8" stroke-width="2"/>
+    <rect x="-47" y="-170" width="104" height="50" rx="4" fill="#EFEFEF" stroke="#D8D8D8" stroke-width="1.5"/>
+    <rect x="-47" y="-140" width="104" height="10" fill="#1F3A6E" opacity="0.7"/>
+    <rect x="-47" y="-125" width="104" height="5" fill="#E3A926" opacity="0.8"/>
+    <line x1="-43" y1="-155" x2="53" y2="-155" stroke="#DDD" stroke-width="2"/><line x1="-43" y1="-150" x2="53" y2="-150" stroke="#DDD" stroke-width="2"/>
+  </g>
+  <g transform="translate(510,410)">
+    <path d="M-45 -170 L45 -170 L55 60 L125 105 L135 165 L80 195 L15 170 L-30 80 L-45 -170 Z" fill="#F6F6F6" stroke="#D8D8D8" stroke-width="2"/>
+    <rect x="-47" y="-170" width="104" height="50" rx="4" fill="#EFEFEF" stroke="#D8D8D8" stroke-width="1.5"/>
+    <rect x="-47" y="-140" width="104" height="10" fill="#1F3A6E" opacity="0.7"/>
+    <rect x="-47" y="-125" width="104" height="5" fill="#E3A926" opacity="0.8"/>
+  </g>
+  <text x="400" y="690" font-family="Georgia, serif" font-size="28" fill="#1F3A6E" text-anchor="middle" font-weight="700">Sports Socks 2-Pack</text>
+  <text x="400" y="715" font-family="Georgia, serif" font-size="14" fill="#8A8A8A" text-anchor="middle" letter-spacing="3">CUSHIONED · CREW LENGTH</text>
+
+</svg>

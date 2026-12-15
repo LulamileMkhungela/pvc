@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 800" width="800" height="800" role="img" aria-label="lanyard">
+  
+  
+  <defs>
+    <pattern id="african-lanyard" x="0" y="0" width="40" height="40" patternUnits="userSpaceOnUse">
+      <path d="M20 0 L40 20 L20 40 L0 20 Z" fill="none" stroke="#1F3A6E" stroke-width="0.5" opacity="0.07"/>
+      <path d="M20 8 L32 20 L20 32 L8 20 Z" fill="none" stroke="#E3A926" stroke-width="0.4" opacity="0.08"/>
+    </pattern>
+    <pattern id="dots-lanyard" x="0" y="0" width="20" height="20" patternUnits="userSpaceOnUse">
+      <circle cx="2" cy="2" r="1" fill="#1F3A6E" opacity="0.04"/>
+    </pattern>
+  </defs>
+  <rect width="800" height="800" fill="#FAF7F2"/>
+  <rect width="800" height="800" fill="url(#african-lanyard)"/>
+  <rect width="800" height="800" fill="url(#dots-lanyard)"/>
+  <rect x="28" y="28" width="744" height="744" rx="18" fill="none" stroke="#1F3A6E" stroke-width="1.5" opacity="0.12"/>
+  <rect x="36" y="36" width="728" height="728" rx="14" fill="none" stroke="#E3A926" stroke-width="1" opacity="0.2"/>
+  <g transform="translate(36,36) rotate(0)"><path d="M0 0 L50 0 L50 6 L6 6 L6 50 L0 50 Z" fill="#1F3A6E" opacity="0.25"/><path d="M14 14 L14 34 M14 14 L34 14" fill="none" stroke="#E3A926" stroke-width="1.5" opacity="0.6"/></g><g transform="translate(764,36) rotate(90)"><path d="M0 0 L50 0 L50 6 L6 6 L6 50 L0 50 Z" fill="#1F3A6E" opacity="0.25"/><path d="M14 14 L14 34 M14 14 L34 14" fill="none" stroke="#E3A926" stroke-width="1.5" opacity="0.6"/></g><g transform="translate(764,764) rotate(180)"><path d="M0 0 L50 0 L50 6 L6 6 L6 50 L0 50 Z" fill="#1F3A6E" opacity="0.25"/><path d="M14 14 L14 34 M14 14 L34 14" fill="none" stroke="#E3A926" stroke-width="1.5" opacity="0.6"/></g><g transform="translate(36,764) rotate(270)"><path d="M0 0 L50 0 L50 6 L6 6 L6 50 L0 50 Z" fill="#1F3A6E" opacity="0.25"/><path d="M14 14 L14 34 M14 14 L34 14" fill="none" stroke="#E3A926" stroke-width="1.5" opacity="0.6"/></g>
+  <g transform="translate(400,72)"><rect x="-120" y="-18" width="240" height="36" rx="18" fill="#1F3A6E" opacity="0.06"/><text x="0" y="6" font-family="Georgia, 'Times New Roman', serif" font-size="13" letter-spacing="5" fill="#1F3A6E" text-anchor="middle" font-weight="700">PLAINVIEW COLLEGE</text></g>
+  <text x="400" y="740" font-family="Georgia, 'Times New Roman', serif" font-size="12" letter-spacing="4" fill="#1F3A6E" text-anchor="middle" opacity="0.45">MTHATHA · JOHANNESBURG · SOUTH AFRICA</text>
+  <g transform="translate(400,758)"><line x1="-60" y1="0" x2="-10" y2="0" stroke="#E3A926" stroke-width="1" opacity="0.6"/><polygon points="0,-4 4,0 0,4 -4,0" fill="#E3A926" opacity="0.7"/><line x1="10" y1="0" x2="60" y2="0" stroke="#E3A926" stroke-width="1" opacity="0.6"/></g>
+  
+  <ellipse cx="400" cy="640" rx="100" ry="18" fill="#000" opacity="0.07"/>
+  <g transform="translate(400,360)">
+    <!-- lanyard strap -->
+    <path d="M-60 -260 L-80 40" stroke="#1F3A6E" stroke-width="18" stroke-linecap="round"/>
+    <path d="M60 -260 L80 40" stroke="#1F3A6E" stroke-width="18" stroke-linecap="round"/>
+    <path d="M-60 -260 L-80 40" stroke="#E3A926" stroke-width="2" stroke-dasharray="12 10" opacity="0.7"/>
+    <path d="M60 -260 L80 40" stroke="#E3A926" stroke-width="2" stroke-dasharray="12 10" opacity="0.7"/>
+    <!-- neck join -->
+    <path d="M-60 -260 Q0 -290 60 -260" fill="none" stroke="#1F3A6E" stroke-width="18" stroke-linecap="round"/>
+    <path d="M-60 -260 Q0 -290 60 -260" fill="none" stroke="#E3A926" stroke-width="2" stroke-dasharray="12 10" opacity="0.7"/>
+    <!-- clip -->
+    <rect x="-20" y="40" width="40" height="30" rx="6" fill="#C0C0C0" stroke="#999" stroke-width="1.5"/>
+    <circle cx="0" cy="55" r="6" fill="none" stroke="#888" stroke-width="1.5"/>
+    <!-- hook -->
+    <path d="M0 70 L0 100 Q0 120 20 120 Q35 120 35 105" fill="none" stroke="#999" stroke-width="3"/>
+    <!-- ID card holder -->
+    <rect x="-85" y="120" width="170" height="230" rx="10" fill="#FFFFFF" stroke="#D0D0D0" stroke-width="2"/>
+    <rect x="-85" y="120" width="170" height="50" rx="10" fill="#1F3A6E"/>
+    <rect x="-85" y="155" width="170" height="15" fill="#1F3A6E"/>
+    <text x="0" y="150" font-family="Georgia, serif" font-size="13" fill="#E3A926" text-anchor="middle" font-weight="700" letter-spacing="3">PLAINVIEW</text>
+    <rect x="-55" y="190" width="110" height="80" rx="6" fill="#E8EFEA"/>
+    <!-- person silhouette -->
+    <circle cx="0" cy="218" r="18" fill="#B7C9BE"/>
+    <ellipse cx="0" cy="265" rx="32" ry="22" fill="#B7C9BE"/>
+    <text x="0" y="305" font-family="Georgia, serif" font-size="12" fill="#1C1C1C" text-anchor="middle" font-weight="700">STUDENT NAME</text>
+    <text x="0" y="325" font-family="Arial, sans-serif" font-size="9" fill="#8A8A8A" text-anchor="middle" letter-spacing="2">COLLEGE STUDENT</text>
+    <line x1="-50" y1="335" x2="50" y2="335" stroke="#E3A926" stroke-width="1.5"/>
+  </g>
+  <text x="400" y="700" font-family="Georgia, serif" font-size="28" fill="#1F3A6E" text-anchor="middle" font-weight="700">Lanyard & ID Holder</text>
+  <text x="400" y="725" font-family="Georgia, serif" font-size="14" fill="#8A8A8A" text-anchor="middle" letter-spacing="3">CAMPUS ESSENTIAL · GREEN & GOLD</text>
+
+</svg>

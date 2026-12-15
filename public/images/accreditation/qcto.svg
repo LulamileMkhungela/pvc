@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 90" width="300" height="90" role="img" aria-label="Quality Council for Trades and Occupations">
+  <rect width="300" height="90" rx="4" fill="#ffffff"/>
+  <rect x="1" y="1" width="298" height="88" rx="3" fill="none" stroke="#d9d9d9"/>
+  <circle cx="48" cy="45" r="30" fill="none" stroke="#1F3A6E" stroke-width="2.5"/>
+  <circle cx="48" cy="45" r="24" fill="none" stroke="#E6A92A" stroke-width="1.5"/>
+  <text x="48" y="41" font-family="Arial,Helvetica,sans-serif" font-size="12" font-weight="800" fill="#1F3A6E" text-anchor="middle">QCTO</text>
+  <text x="48" y="54" font-family="Arial,Helvetica,sans-serif" font-size="4.8" font-weight="700" fill="#6B7280" text-anchor="middle" letter-spacing="0.4">QUALITY ASSURED</text>
+  <text x="90" y="35" font-family="Arial,Helvetica,sans-serif" font-size="8.5" font-weight="700" fill="#1F3A6E">Quality Council for</text>
+  <text x="90" y="47" font-family="Arial,Helvetica,sans-serif" font-size="8.5" font-weight="700" fill="#1F3A6E">Trades &amp; Occupations</text>
+  <line x1="90" y1="54" x2="282" y2="54" stroke="#d9d9d9"/>
+  <text x="90" y="67" font-family="Arial,Helvetica,sans-serif" font-size="6.2" fill="#555">Occupational qualifications quality assurance</text>
+  <text x="90" y="77" font-family="Arial,Helvetica,sans-serif" font-size="6.2" fill="#555">South Africa</text>
+</svg>
