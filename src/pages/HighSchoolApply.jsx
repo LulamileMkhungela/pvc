@@ -47,11 +47,21 @@ export default function HighSchoolApply() {
   const guardianName = `${form.guardianFirstName} ${form.guardianSurname}`.trim();
   const paymentReference = learnerName || guardianName || 'Plainview High School application';
 
+  function isValidPersonName(v) {
+    const s = String(v || '').trim();
+    if (s.length < 2 || s.length > 60) return false;
+    if ((s.match(/[A-Za-zÀ-ÿ]/g) || []).length < 2) return false;
+    if (/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(s)) return false;
+    return /^[A-Za-zÀ-ÿ' .-]+$/.test(s);
+  }
+
   function validate() {
     const e = {};
     if (!form.gradeApplyingFor) e.gradeApplyingFor = 'Select a grade.';
     if (!form.learnerSurname.trim()) e.learnerSurname = 'Learner surname is required.';
+    else if (!isValidPersonName(form.learnerSurname)) e.learnerSurname = 'Enter a valid surname (letters only).';
     if (!form.learnerFirstName.trim()) e.learnerFirstName = 'Learner first name is required.';
+    else if (!isValidPersonName(form.learnerFirstName)) e.learnerFirstName = 'Enter a valid first name (letters only).';
     if (!form.learnerIdNumber.trim()) e.learnerIdNumber = 'Learner ID/birth certificate number is required.';
     else if (!isValidIdOrPassport(form.learnerIdNumber)) e.learnerIdNumber = 'Enter a valid SA ID number or birth certificate/passport number.';
     if (form.learnerDob) {
@@ -62,7 +72,9 @@ export default function HighSchoolApply() {
       else if (age < 10 || age > 20) e.learnerDob = 'Please check the learner date of birth.';
     }
     if (!form.guardianSurname.trim()) e.guardianSurname = 'Parent/guardian surname is required.';
+    else if (!isValidPersonName(form.guardianSurname)) e.guardianSurname = 'Enter a valid surname (letters only).';
     if (!form.guardianFirstName.trim()) e.guardianFirstName = 'Parent/guardian first name is required.';
+    else if (!isValidPersonName(form.guardianFirstName)) e.guardianFirstName = 'Enter a valid first name (letters only).';
     if (!form.guardianPhone.trim()) e.guardianPhone = 'Phone number is required.';
     else if (!isValidPhone(form.guardianPhone)) e.guardianPhone = 'Enter a valid phone number.';
     if (!form.guardianEmail.trim()) e.guardianEmail = 'Email address is required.';

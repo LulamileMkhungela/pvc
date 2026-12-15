@@ -14,7 +14,7 @@ export default function PaymentFailed() {
           </div>
           <p className="section-label centered">Payment unsuccessful</p>
           <h1>Payment could not be completed</h1>
-          <p>Unfortunately your payment did not go through. No money was collected. Please try again or choose cash on delivery at checkout.</p>
+          <p>Unfortunately your payment did not go through. No money was collected. Please try again or choose cash or card on delivery at checkout.</p>
           {ref && <div className="order-ref">Order reference: <strong>{ref}</strong></div>}
         </div>
         <div className="order-actions">

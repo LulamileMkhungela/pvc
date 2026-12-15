@@ -1,4 +1,4 @@
-import React, { useMemo, useState } from 'react';
+import React, { useEffect, useMemo, useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { useCart } from '../context/CartContext.jsx';
 import { formatPrice } from '../utils/format.js';
@@ -23,10 +23,29 @@ export default function Checkout() {
   const [submitting, setSubmitting] = useState(false);
   const [error, setError] = useState('');
 
+  useEffect(() => {
+    if (error) window.scrollTo({ top: 0, behavior: 'smooth' });
+  }, [error]);
+
+  function addBusinessDays(start, days) {
+    const d = new Date(start);
+    d.setHours(0, 0, 0, 0);
+    let added = 0;
+    while (added < days) {
+      d.setDate(d.getDate() + 1);
+      const day = d.getDay();
+      if (day !== 0 && day !== 6) added++;
+    }
+    return d;
+  }
+  function isWeekend(isoDate) {
+    if (!isoDate) return false;
+    const d = new Date(isoDate + 'T00:00:00');
+    const day = d.getDay();
+    return day === 0 || day === 6;
+  }
   const minCollectionDate = useMemo(() => {
-    const d = new Date();
-    d.setDate(d.getDate() + 4);
-    return d.toISOString().slice(0, 10);
+    return addBusinessDays(new Date(), 3).toISOString().slice(0, 10);
   }, []);
   const minCollectionLabel = useMemo(() => {
     const d = new Date(minCollectionDate + 'T00:00:00');
@@ -50,19 +69,30 @@ export default function Checkout() {
     if (!customer.name.trim() || !customer.email.trim() || !customer.phone.trim()) {
       setError('Please fill in your full name, email address and phone number.'); return;
     }
-    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(customer.email)) { setError('Please enter a valid email address.'); return; }
-    if (customer.phone.replace(/\D/g,'').length < 7) { setError('Please enter a valid phone number.'); return; }
+    const nameTrim = customer.name.trim();
+    if (nameTrim.length < 2 || /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(nameTrim) || (nameTrim.match(/[A-Za-zÀ-ÿ]/g) || []).length < 2) {
+      setError('Please enter your full name (name and surname).'); return;
+    }
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(customer.email.trim())) { setError('Please enter a valid email address (e.g. name@example.com).'); return; }
+    const phoneDigits = customer.phone.replace(/\D/g, '');
+    if (phoneDigits.length < 7 || phoneDigits.length > 15) { setError('Please enter a valid phone number (7–15 digits).'); return; }
     if (deliveryMethod === 'delivery') {
       if (!address.street.trim() || !address.city.trim() || !address.province.trim() || !address.postalCode.trim()) {
         setError('Please complete your delivery address.'); return;
       }
+      if (address.street.trim().length < 5) { setError('Please enter a full street address.'); return; }
+      if ((address.city.trim().match(/[A-Za-z]/g) || []).length < 2) { setError('Please enter a valid city/town name.'); return; }
+      if (!/^\d{4,6}$/.test(address.postalCode.trim())) { setError('Please enter a valid postal code.'); return; }
     }
     if (deliveryMethod === 'collection') {
       if (!collectionDate) {
         setError('Please select a collection date.'); return;
       }
+      if (isWeekend(collectionDate)) {
+        setError('Please select a weekday (Monday to Friday). Saturday and Sunday are not available for collection.'); return;
+      }
       if (collectionDate < minCollectionDate) {
-        setError(`Collection date must be on or after ${minCollectionLabel} (4 days from today).`); return;
+        setError(`Collection date must be on or after ${minCollectionLabel} (3 business days from today).`); return;
       }
     }
     if (paymentMethod === 'pay_at_school' && deliveryMethod !== 'collection') {
@@ -225,7 +255,7 @@ export default function Checkout() {
                 {deliveryMethod === 'collection' && (
                   <div style={{ marginTop: '20px' }}>
                     <div className="notice notice-info">
-                      <strong>Collection point:</strong> {brandName}, {campus.label} campus ({campus.region}). Your order will be ready in <strong>4 days</strong> from today.
+                      <strong>Collection point:</strong> {brandName}, {campus.label} campus ({campus.region}). Your order will be ready in <strong>3 business days</strong> (Monday–Friday). Weekends are not available for collection.
                     </div>
                     <div className="field" style={{ marginTop: '16px', maxWidth: '320px' }}>
                       <label className="field-label" htmlFor="collectionDate">Collection date <span className="req">*</span></label>
@@ -234,10 +264,19 @@ export default function Checkout() {
                         type="date"
                         value={collectionDate}
                         min={minCollectionDate}
-                        onChange={(e) => setCollectionDate(e.target.value)}
+                        onChange={(e) => {
+                          const v = e.target.value;
+                          if (v && isWeekend(v)) {
+                            setCollectionDate('');
+                            setError('Please select a weekday (Monday to Friday). Saturday and Sunday are not available for collection.');
+                            return;
+                          }
+                          setError('');
+                          setCollectionDate(v);
+                        }}
                         required={deliveryMethod === 'collection'}
                       />
-                      <p className="field-hint" style={{ marginTop: '8px' }}>Earliest collection date: {minCollectionLabel}.</p>
+                      <p className="field-hint" style={{ marginTop: '8px' }}>Earliest collection date: {minCollectionLabel} (weekdays only).</p>
                     </div>
                   </div>
                 )}
@@ -283,9 +322,9 @@ export default function Checkout() {
                     <input type="radio" name="paymentMethod" value="cod" checked={paymentMethod === 'cod'} onChange={() => setPaymentMethod('cod')} />
                     <div className="payment-option-body">
                       <div className="payment-option-top">
-                        <span className="payment-option-title">Cash on delivery</span>
+                        <span className="payment-option-title">Cash or card on delivery</span>
                       </div>
-                      <p>Pay in cash when your order is delivered. Please have the amount ready.</p>
+                      <p>Pay with cash or card when your order is delivered. Please have your payment ready.</p>
                     </div>
                   </label>
                 </div>
@@ -297,7 +336,7 @@ export default function Checkout() {
                       ? 'Your payment is processed securely by Yoco. Plainview never stores your card details.'
                       : paymentMethod === 'pay_at_school'
                       ? `Your order will be reserved for collection at the ${campus.label} campus. You can pay by bank card or cash when you collect.`
-                      : 'Your order will be confirmed now and you pay in cash when you receive it.'}
+                      : 'Your order will be confirmed now and you pay with cash or card when you receive it.'}
                   </span>
                 </div>
               </div>

@@ -69,9 +69,7 @@ export default function Header() {
                 <option value="highschool" disabled={!campus.hasHighSchool}>High School</option>
               </select>
             </span>
-            {campusId === 'johannesburg' && division === 'college' && (
-              <span className="topbar-note hide-mobile">Johannesburg: College programmes</span>
-            )}
+
           </div>
           <div className="topbar-right">
             <a href={`tel:${contact.phoneTel}`}><PhoneIcon /> <span>{contact.phone}</span></a>
