@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="120" height="48" viewBox="0 0 120 48">
+  <rect width="120" height="48" rx="6" fill="#F3F6FA"/>
+  <rect x="1" y="1" width="118" height="46" rx="5" fill="none" stroke="#D7DEE8"/>
+  <text x="60" y="22" font-family="Arial, Helvetica, sans-serif" font-size="16" font-weight="800" fill="#23457A" text-anchor="middle">CHIETA</text>
+  <text x="60" y="36" font-family="Arial, Helvetica, sans-serif" font-size="5.5" font-weight="700" fill="#6B7280" text-anchor="middle" letter-spacing="0.5">SECTOR EDUCATION</text>
+</svg>

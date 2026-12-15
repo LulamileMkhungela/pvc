@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 800" width="800" height="800" role="img" aria-label="backpack">
+  
+  
+  <defs>
+    <pattern id="african-backpack" x="0" y="0" width="40" height="40" patternUnits="userSpaceOnUse">
+      <path d="M20 0 L40 20 L20 40 L0 20 Z" fill="none" stroke="#1F3A6E" stroke-width="0.5" opacity="0.07"/>
+      <path d="M20 8 L32 20 L20 32 L8 20 Z" fill="none" stroke="#E3A926" stroke-width="0.4" opacity="0.08"/>
+    </pattern>
+    <pattern id="dots-backpack" x="0" y="0" width="20" height="20" patternUnits="userSpaceOnUse">
+      <circle cx="2" cy="2" r="1" fill="#1F3A6E" opacity="0.04"/>
+    </pattern>
+  </defs>
+  <rect width="800" height="800" fill="#FAF7F2"/>
+  <rect width="800" height="800" fill="url(#african-backpack)"/>
+  <rect width="800" height="800" fill="url(#dots-backpack)"/>
+  <rect x="28" y="28" width="744" height="744" rx="18" fill="none" stroke="#1F3A6E" stroke-width="1.5" opacity="0.12"/>
+  <rect x="36" y="36" width="728" height="728" rx="14" fill="none" stroke="#E3A926" stroke-width="1" opacity="0.2"/>
+  <g transform="translate(36,36) rotate(0)"><path d="M0 0 L50 0 L50 6 L6 6 L6 50 L0 50 Z" fill="#1F3A6E" opacity="0.25"/><path d="M14 14 L14 34 M14 14 L34 14" fill="none" stroke="#E3A926" stroke-width="1.5" opacity="0.6"/></g><g transform="translate(764,36) rotate(90)"><path d="M0 0 L50 0 L50 6 L6 6 L6 50 L0 50 Z" fill="#1F3A6E" opacity="0.25"/><path d="M14 14 L14 34 M14 14 L34 14" fill="none" stroke="#E3A926" stroke-width="1.5" opacity="0.6"/></g><g transform="translate(764,764) rotate(180)"><path d="M0 0 L50 0 L50 6 L6 6 L6 50 L0 50 Z" fill="#1F3A6E" opacity="0.25"/><path d="M14 14 L14 34 M14 14 L34 14" fill="none" stroke="#E3A926" stroke-width="1.5" opacity="0.6"/></g><g transform="translate(36,764) rotate(270)"><path d="M0 0 L50 0 L50 6 L6 6 L6 50 L0 50 Z" fill="#1F3A6E" opacity="0.25"/><path d="M14 14 L14 34 M14 14 L34 14" fill="none" stroke="#E3A926" stroke-width="1.5" opacity="0.6"/></g>
+  <g transform="translate(400,72)"><rect x="-120" y="-18" width="240" height="36" rx="18" fill="#1F3A6E" opacity="0.06"/><text x="0" y="6" font-family="Georgia, 'Times New Roman', serif" font-size="13" letter-spacing="5" fill="#1F3A6E" text-anchor="middle" font-weight="700">PLAINVIEW COLLEGE</text></g>
+  <text x="400" y="740" font-family="Georgia, 'Times New Roman', serif" font-size="12" letter-spacing="4" fill="#1F3A6E" text-anchor="middle" opacity="0.45">MTHATHA · JOHANNESBURG · SOUTH AFRICA</text>
+  <g transform="translate(400,758)"><line x1="-60" y1="0" x2="-10" y2="0" stroke="#E3A926" stroke-width="1" opacity="0.6"/><polygon points="0,-4 4,0 0,4 -4,0" fill="#E3A926" opacity="0.7"/><line x1="10" y1="0" x2="60" y2="0" stroke="#E3A926" stroke-width="1" opacity="0.6"/></g>
+  
+  <ellipse cx="400" cy="660" rx="150" ry="26" fill="#000" opacity="0.07"/>
+  <g transform="translate(400,390)">
+    <!-- straps -->
+    <path d="M-80 -230 C-140 -230 -160 -150 -140 -60" fill="none" stroke="#2a2a2a" stroke-width="18" stroke-linecap="round"/>
+    <path d="M80 -230 C140 -230 160 -150 140 -60" fill="none" stroke="#2a2a2a" stroke-width="18" stroke-linecap="round"/>
+    <!-- handle -->
+    <path d="M-40 -250 Q0 -300 40 -250" fill="none" stroke="#2a2a2a" stroke-width="14" stroke-linecap="round"/>
+    <!-- body -->
+    <rect x="-150" y="-220" width="300" height="420" rx="50" fill="#1F3A6E" stroke="#172D58" stroke-width="2.5"/>
+    <!-- front pocket -->
+    <path d="M-110 10 L110 10 L120 170 L-120 170 Z" fill="#1A3260" stroke="#172D58" stroke-width="2" />
+    <path d="M-110 10 Q0 -20 110 10" fill="#284678" stroke="#172D58" stroke-width="1.5"/>
+    <!-- zipper front -->
+    <path d="M-90 30 L90 30" stroke="#E3A926" stroke-width="2.5" stroke-dasharray="4 4"/>
+    <rect x="-10" y="20" width="20" height="20" rx="4" fill="#E3A926"/>
+    <!-- top pocket -->
+    <path d="M-90 -140 L90 -140 L100 -60 L-100 -60 Z" fill="#284678" stroke="#172D58" stroke-width="1.5"/>
+    <path d="M-70 -120 L70 -120" stroke="#E3A926" stroke-width="2" stroke-dasharray="4 4"/>
+    <!-- side pockets -->
+    <ellipse cx="-155" cy="80" rx="20" ry="70" fill="#1A3260" stroke="#172D58" stroke-width="1.5"/>
+    <ellipse cx="155" cy="80" rx="20" ry="70" fill="#1A3260" stroke="#172D58" stroke-width="1.5"/>
+    <!-- crest -->
+    <g transform="translate(0,-30) scale(0.85)"><path d="M0 -28 L24 -18 L24 6 C24 22 12 34 0 40 C-12 34 -24 22 -24 6 L-24 -18 Z" fill="#1F3A6E" stroke="#E3A926" stroke-width="1.8"/><path d="M0 -20 L17 -12 L17 5 C17 17 9 26 0 31 C-9 26 -17 17 -17 5 L-17 -12 Z" fill="none" stroke="#F0C14C" stroke-width="0.8" opacity="0.7"/><path d="M-7 -2 L-7 14 M-7 -2 L3 -2 C8 -2 11 1 11 5 C11 9 8 12 3 12 L-7 12" fill="none" stroke="#FAF7F2" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M0 -24 L2 -20 L6 -20 L3 -17 L4 -13 L0 -16 L-4 -13 L-3 -17 L-6 -20 L-2 -20 Z" fill="#E3A926" /></g>
+    <!-- reflective strip -->
+    <rect x="-100" y="160" width="200" height="10" rx="5" fill="#D8D8D8" opacity="0.4"/>
+    <!-- logo text -->
+    <text x="0" y="120" font-family="Georgia, serif" font-size="14" fill="#E3A926" text-anchor="middle" font-weight="700" letter-spacing="3">PLAINVIEW</text>
+  </g>
+  <text x="400" y="700" font-family="Georgia, serif" font-size="28" fill="#1F3A6E" text-anchor="middle" font-weight="700">School Backpack</text>
+  <text x="400" y="725" font-family="Georgia, serif" font-size="14" fill="#8A8A8A" text-anchor="middle" letter-spacing="3">PADDED LAPTOP SLEEVE · REFLECTIVE STRIP</text>
+
+</svg>

@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 800" width="800" height="800" role="img" aria-label="golf-shirt">
+  
+  
+  <defs>
+    <pattern id="african-golf-shirt" x="0" y="0" width="40" height="40" patternUnits="userSpaceOnUse">
+      <path d="M20 0 L40 20 L20 40 L0 20 Z" fill="none" stroke="#1F3A6E" stroke-width="0.5" opacity="0.07"/>
+      <path d="M20 8 L32 20 L20 32 L8 20 Z" fill="none" stroke="#E3A926" stroke-width="0.4" opacity="0.08"/>
+    </pattern>
+    <pattern id="dots-golf-shirt" x="0" y="0" width="20" height="20" patternUnits="userSpaceOnUse">
+      <circle cx="2" cy="2" r="1" fill="#1F3A6E" opacity="0.04"/>
+    </pattern>
+  </defs>
+  <rect width="800" height="800" fill="#FAF7F2"/>
+  <rect width="800" height="800" fill="url(#african-golf-shirt)"/>
+  <rect width="800" height="800" fill="url(#dots-golf-shirt)"/>
+  <rect x="28" y="28" width="744" height="744" rx="18" fill="none" stroke="#1F3A6E" stroke-width="1.5" opacity="0.12"/>
+  <rect x="36" y="36" width="728" height="728" rx="14" fill="none" stroke="#E3A926" stroke-width="1" opacity="0.2"/>
+  <g transform="translate(36,36) rotate(0)"><path d="M0 0 L50 0 L50 6 L6 6 L6 50 L0 50 Z" fill="#1F3A6E" opacity="0.25"/><path d="M14 14 L14 34 M14 14 L34 14" fill="none" stroke="#E3A926" stroke-width="1.5" opacity="0.6"/></g><g transform="translate(764,36) rotate(90)"><path d="M0 0 L50 0 L50 6 L6 6 L6 50 L0 50 Z" fill="#1F3A6E" opacity="0.25"/><path d="M14 14 L14 34 M14 14 L34 14" fill="none" stroke="#E3A926" stroke-width="1.5" opacity="0.6"/></g><g transform="translate(764,764) rotate(180)"><path d="M0 0 L50 0 L50 6 L6 6 L6 50 L0 50 Z" fill="#1F3A6E" opacity="0.25"/><path d="M14 14 L14 34 M14 14 L34 14" fill="none" stroke="#E3A926" stroke-width="1.5" opacity="0.6"/></g><g transform="translate(36,764) rotate(270)"><path d="M0 0 L50 0 L50 6 L6 6 L6 50 L0 50 Z" fill="#1F3A6E" opacity="0.25"/><path d="M14 14 L14 34 M14 14 L34 14" fill="none" stroke="#E3A926" stroke-width="1.5" opacity="0.6"/></g>
+  <g transform="translate(400,72)"><rect x="-120" y="-18" width="240" height="36" rx="18" fill="#1F3A6E" opacity="0.06"/><text x="0" y="6" font-family="Georgia, 'Times New Roman', serif" font-size="13" letter-spacing="5" fill="#1F3A6E" text-anchor="middle" font-weight="700">PLAINVIEW COLLEGE</text></g>
+  <text x="400" y="740" font-family="Georgia, 'Times New Roman', serif" font-size="12" letter-spacing="4" fill="#1F3A6E" text-anchor="middle" opacity="0.45">MTHATHA · JOHANNESBURG · SOUTH AFRICA</text>
+  <g transform="translate(400,758)"><line x1="-60" y1="0" x2="-10" y2="0" stroke="#E3A926" stroke-width="1" opacity="0.6"/><polygon points="0,-4 4,0 0,4 -4,0" fill="#E3A926" opacity="0.7"/><line x1="10" y1="0" x2="60" y2="0" stroke="#E3A926" stroke-width="1" opacity="0.6"/></g>
+  
+  <ellipse cx="400" cy="640" rx="160" ry="24" fill="#000" opacity="0.07"/>
+  <g transform="translate(400,390)">
+    <path d="M-150 -170 L-100 -220 L-50 -200 L0 -185 L50 -200 L100 -220 L150 -170 L185 -70 L145 -45 L130 190 L-130 190 L-145 -45 L-185 -70 Z" fill="#1F3A6E" stroke="#172D58" stroke-width="2.5"/>
+    <!-- collar -->
+    <path d="M-50 -200 L-75 -150 L-20 -120 L0 -150 Z" fill="#284678" stroke="#172D58" stroke-width="1.5"/>
+    <path d="M50 -200 L75 -150 L20 -120 L0 -150 Z" fill="#1A3260" stroke="#172D58" stroke-width="1.5"/>
+    <path d="M-20 -120 L0 -150 L20 -120 L0 -60 Z" fill="#1A3260"/>
+    <!-- placket -->
+    <rect x="-12" y="-150" width="24" height="100" rx="2" fill="#1A3260" stroke="#172D58" stroke-width="1"/>
+    <circle cx="0" cy="-130" r="4" fill="#E3A926"/>
+    <circle cx="0" cy="-100" r="4" fill="#E3A926"/>
+    <!-- sleeves -->
+    <path d="M-150 -170 L-185 -70 L-145 -45 L-130 -100" fill="#284678" stroke="#172D58" stroke-width="1.5"/>
+    <path d="M150 -170 L185 -70 L145 -45 L130 -100" fill="#284678" stroke="#172D58" stroke-width="1.5"/>
+    <!-- cuff -->
+    <path d="M-185 -70 L-145 -45 L-148 -30 L-188 -55 Z" fill="#1A3260"/>
+    <path d="M185 -70 L145 -45 L148 -30 L188 -55 Z" fill="#1A3260"/>
+    <g transform="translate(-75,-55) scale(0.65)"><path d="M0 -28 L24 -18 L24 6 C24 22 12 34 0 40 C-12 34 -24 22 -24 6 L-24 -18 Z" fill="#1F3A6E" stroke="#E3A926" stroke-width="1.8"/><path d="M0 -20 L17 -12 L17 5 C17 17 9 26 0 31 C-9 26 -17 17 -17 5 L-17 -12 Z" fill="none" stroke="#F0C14C" stroke-width="0.8" opacity="0.7"/><path d="M-7 -2 L-7 14 M-7 -2 L3 -2 C8 -2 11 1 11 5 C11 9 8 12 3 12 L-7 12" fill="none" stroke="#FAF7F2" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M0 -24 L2 -20 L6 -20 L3 -17 L4 -13 L0 -16 L-4 -13 L-3 -17 L-6 -20 L-2 -20 Z" fill="#E3A926" /></g>
+    <text x="45" y="-45" font-family="Georgia, serif" font-size="20" fill="#FAF7F2" text-anchor="middle" font-weight="700" letter-spacing="2">PLAINVIEW</text>
+    <text x="45" y="-25" font-family="Georgia, serif" font-size="9" fill="#F0C14C" text-anchor="middle" letter-spacing="4">COLLEGE</text>
+  </g>
+  <text x="400" y="680" font-family="Georgia, serif" font-size="28" fill="#1F3A6E" text-anchor="middle" font-weight="700">College Golf Shirt</text>
+  <text x="400" y="705" font-family="Georgia, serif" font-size="14" fill="#8A8A8A" text-anchor="middle" letter-spacing="3">EMBROIDERED CREST · PIQUE COTTON</text>
+
+</svg>

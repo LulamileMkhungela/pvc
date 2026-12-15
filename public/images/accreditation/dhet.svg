@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 90" width="320" height="90" role="img" aria-label="Department of Higher Education and Training">
+  <rect width="320" height="90" rx="4" fill="#ffffff"/>
+  <rect x="1" y="1" width="318" height="88" rx="3" fill="none" stroke="#d9d9d9"/>
+  <rect x="14" y="14" width="62" height="62" rx="2" fill="#1F3A6E"/>
+  <text x="45" y="40" font-family="Georgia,'Times New Roman',serif" font-size="15" font-weight="700" fill="#F2C04A" text-anchor="middle">DHET</text>
+  <text x="45" y="57" font-family="Arial,Helvetica,sans-serif" font-size="5.5" font-weight="700" fill="#ffffff" text-anchor="middle" letter-spacing="0.5">REPUBLIC OF SA</text>
+  <text x="90" y="33" font-family="Arial,Helvetica,sans-serif" font-size="8.5" font-weight="700" fill="#1F3A6E" letter-spacing="0.3">higher education</text>
+  <text x="90" y="45" font-family="Arial,Helvetica,sans-serif" font-size="8.5" font-weight="700" fill="#1F3A6E" letter-spacing="0.3">&amp; training</text>
+  <line x1="90" y1="52" x2="300" y2="52" stroke="#d9d9d9"/>
+  <text x="90" y="65" font-family="Arial,Helvetica,sans-serif" font-size="6.2" fill="#555">Department: Higher Education and Training</text>
+  <text x="90" y="75" font-family="Arial,Helvetica,sans-serif" font-size="6.2" fill="#555">REPUBLIC OF SOUTH AFRICA</text>
+</svg>
