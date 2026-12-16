@@ -281,14 +281,14 @@ export default function Finance() {
             <div className="feature-card" style={{ padding: '28px' }}>
               <h3 style={{ marginBottom: '14px' }}>Criteria &amp; documents (guide)</h3>
               <ul className="check-list">
-                <li><Check /> South African ID (applicant/guardian where applicable)</li>
+                <li><Check /> Valid South African ID or passport (applicant/guardian where applicable)</li>
                 <li><Check /> Proof of income (latest payslips) / proof of employment</li>
                 <li><Check /> 3 months bank statements (where required)</li>
                 <li><Check /> Proof of residence</li>
                 <li><Check /> Plainview acceptance/fee quote or invoice</li>
                 <li><Check /> Capitec affordability and credit checks apply</li>
               </ul>
-              <p className="form-hint" style={{ marginTop: '14px' }}>Criteria are a guide. Final requirements and approval are determined by Capitec.</p>
+              <p className="form-hint" style={{ marginTop: '14px' }}>Course admission and loan approval are separate: Capitec assesses the borrower’s affordability and credit. A parent can apply on behalf of a student. Final requirements and approval are determined by Capitec.</p>
             </div>
           </div>
         </div>

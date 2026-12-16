@@ -1,3 +1,6 @@
+import { applicationLink } from '../utils/programmeSelection.js';
+import { SchoolProgrammeList } from './SchoolProgrammes.jsx';
+import AdmissionGuidance from '../components/AdmissionGuidance.jsx';
 import React, { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { useSchool } from '../context/SchoolContext.jsx';
@@ -12,7 +15,7 @@ const categories = [
     image: 'https://images.unsplash.com/photo-1522071820081-009f0129c71c?w=1000&q=75&fit=crop&auto=format',
     fallback: '/images/hero/hero-students.jpg',
     description: 'Accredited business programmes that build management, finance and office skills for the workplace.',
-    requirements: 'Grade 12 / NC(V) Level 4 or relevant N3 (subject requirements may vary by course).',
+    requirements: 'Illustrative Grade 12 subject and mark examples are shown for each course below; they are not official admission requirements.',
     fees: 'R100 application fee (non-refundable). Tuition/registration fees depend on course and level — contact admissions for the official fee schedule and payment plan.',
     applyTo: '/apply/college',
     brochure: '/downloads/college-prospectus.html',
@@ -33,7 +36,7 @@ const categories = [
     image: 'https://images.unsplash.com/photo-1581092160607-ee22621dd758?w=1000&q=75&fit=crop&auto=format',
     fallback: '/images/hero/college-workshop.jpg',
     description: 'Hands-on engineering training with practical workshop experience.',
-    requirements: 'Grade 12 with Maths and Physical Science, or relevant N3.',
+    requirements: 'Requirements vary by engineering course, campus and level. See the Grade 12 guidance below.',
     fees: 'R100 application fee (non-refundable). Tuition/registration fees depend on course and level — contact admissions for the official fee schedule and payment plan.',
     applyTo: '/apply/college',
     brochure: '/downloads/college-prospectus.html',
@@ -50,7 +53,7 @@ const categories = [
     image: 'https://images.unsplash.com/photo-1522202176988-66273c2fd55f?w=1000&q=75&fit=crop&auto=format',
     fallback: '/images/hero/online-learning.jpg',
     description: 'Cisco-aligned IT and networking skills you can study from anywhere in South Africa.',
-    requirements: 'Basic computer literacy; Grade 11/12 recommended.',
+    requirements: 'See the illustrative Grade 12 requirements below; they are not official admission requirements.',
     fees: 'R100 application fee (non-refundable). Programme fees depend on course — contact admissions for the official fee schedule.',
     applyTo: '/apply/college',
     brochure: '/downloads/college-prospectus.html',
@@ -66,7 +69,7 @@ const categories = [
     image: 'https://images.unsplash.com/photo-1524178232363-1fb2b075b655?w=1000&q=75&fit=crop&auto=format',
     fallback: '/images/hero/college-workshop.jpg',
     description: 'Practical learnerships and skills programmes designed to improve employability and workplace readiness.',
-    requirements: 'Requirements vary by programme. Contact admissions for available learnerships, entry requirements and intake dates.',
+    requirements: 'Illustrative example: Grade 12 with English 40%. Programme-specific requirements have not been set.',
     fees: 'Fees/funding depend on the programme. Contact admissions for the latest fee structure and any funded opportunities.',
     applyTo: '/contact',
     brochure: '/downloads/college-prospectus.html',
@@ -157,15 +160,17 @@ function ProgrammeCard({ cat, view }) {
             {cat.courses.map((course) => (
               <div key={course.name} style={{ padding: '14px 16px', background: '#f8f9fb', border: '1px solid var(--line-light)', borderRadius: '6px' }}>
                 <h4 style={{ fontSize: '15px', margin: '0 0 6px', color: 'var(--ink)' }}>{course.name}</h4>
-                <p style={{ fontSize: '13px', margin: '0 0 4px', color: 'var(--ink-700)', lineHeight: '1.65' }}><strong>Subjects/modules:</strong> {course.subjects.join(', ')}.</p>
+                {['business', 'engineering', 'it'].includes(cat.id) && <AdmissionGuidance course={course.name} />}
+                <p style={{ fontSize: '13px', margin: '0 0 4px', color: 'var(--ink-700)', lineHeight: '1.65' }}><strong>Course modules (not Grade 12 subjects):</strong> {course.subjects.join(', ')}.</p>
                 <p style={{ fontSize: '13px', margin: 0, color: 'var(--ink-700)', lineHeight: '1.65' }}><strong>Career/outcome:</strong> {course.careers}</p>
+                {['business', 'engineering', 'it'].includes(cat.id) && <Link className="link-btn" to={applicationLink(cat.id, course.name)}>Apply for {course.name}</Link>}
               </div>
             ))}
           </div>
 
           <div style={{ display: 'flex', gap: '10px', flexWrap: 'wrap', marginTop: '16px' }}>
             <a className="btn btn-outline" href={cat.brochure} download style={{ padding: '10px 14px', minHeight: 'auto' }}>Download prospectus</a>
-            <Link className="btn btn-primary" to={cat.applyTo} style={{ padding: '10px 14px', minHeight: 'auto' }}>{cat.id === 'occupational' ? 'Register interest' : 'Apply now'}</Link>
+            <Link className="btn btn-primary" to={['business', 'engineering', 'it'].includes(cat.id) ? applicationLink(cat.id, cat.courses.length === 1 ? cat.courses[0].name : '') : cat.applyTo} style={{ padding: '10px 14px', minHeight: 'auto' }}>{cat.id === 'occupational' ? 'Register interest' : 'Apply now'}</Link>
           </div>
         </div>
       )}
@@ -195,17 +200,8 @@ export default function Programmes() {
   const { isHighSchool, campus } = useSchool();
   const [view, setView] = useState('grid');
 
-  // show relevant category first based on selected division
-  const ordered = [...categories].sort((a, b) => {
-    if (isHighSchool) {
-      if (a.id === 'highschool') return -1;
-      if (b.id === 'highschool') return 1;
-    } else {
-      if (a.id === 'highschool') return 1;
-      if (b.id === 'highschool') return -1;
-    }
-    return 0;
-  });
+  const ordered = categories.filter(cat => cat.id !== 'highschool');
+  if (isHighSchool) return <SchoolProgrammeList />;
 
   return (
     <div className="programmes-page">

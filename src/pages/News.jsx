@@ -1,6 +1,7 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
 import { useSchool } from '../context/SchoolContext.jsx';
+import { HIGH_SCHOOL_PHOTO, hideUnavailablePhoto } from '../utils/schoolPhotos.js';
 import '../styles/pages.css';
 
 export default function News() {
@@ -28,8 +29,8 @@ export default function News() {
       date: '2027',
       title: `Plainview High School ${campus.label} 2027 applications are open`,
       excerpt: `Applications for Grades 8–12 are now open at the ${campus.label} campus. Give your child a strong CAPS-aligned foundation in a safe, supportive environment.`,
-      image: '/images/hero/highschool-learners.jpg',
-      fallback: '/images/hero/highschool-learners.jpg',
+      image: HIGH_SCHOOL_PHOTO,
+      fallback: null,
       link: '/apply/high-school',
       linkLabel: 'Apply for High School',
     },
@@ -145,7 +146,7 @@ export default function News() {
             {items.map((item, idx) => (
               <article className="news-card" key={idx}>
                 <div className="news-card-media">
-                  <img src={item.image} alt={item.title} loading="lazy" onError={(e) => { e.currentTarget.onerror = null; e.currentTarget.src = item.fallback || '/images/hero/hero-students.jpg'; }} />
+                  <img src={item.image} alt={item.title} loading="lazy" onError={(e) => { e.currentTarget.onerror = null; if (item.image === HIGH_SCHOOL_PHOTO) hideUnavailablePhoto(e); else e.currentTarget.src = item.fallback || '/images/hero/hero-students.jpg'; }} />
                 </div>
                 <div className="news-card-body">
                   <p className="news-meta"><span>{item.tag}</span><span className="dot"></span><span>{item.date}</span></p>

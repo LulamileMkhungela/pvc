@@ -1,8 +1,9 @@
 import React, { useState } from 'react';
-import { Link } from 'react-router-dom';
+import { Link, useLocation } from 'react-router-dom';
 import { post } from '../utils/api.js';
 import { useSchool } from '../context/SchoolContext.jsx';
 import DocUpload from '../components/DocUpload.jsx';
+import { saIdDobMatches } from '../utils/identity.js';
 import '../styles/pages.css';
 
 function isValidEmail(v) { return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(String(v || '').trim()); }
@@ -29,7 +30,11 @@ const initial = {
 
 export default function HighSchoolApply() {
   const { campus, contact, division, setDivision } = useSchool();
-  const [form, setForm] = useState(initial);
+  const { search } = useLocation();
+  const [form, setForm] = useState(() => {
+    const grade = new URLSearchParams(search).get('grade');
+    return { ...initial, gradeApplyingFor: ['Grade 8', 'Grade 9', 'Grade 10', 'Grade 11', 'Grade 12'].includes(grade) ? grade : '' };
+  });
   const [submitting, setSubmitting] = useState(false);
   const [error, setError] = useState('');
   const [fieldErrors, setFieldErrors] = useState({});
@@ -71,6 +76,7 @@ export default function HighSchoolApply() {
       if (Number.isNaN(dob.getTime()) || dob > now) e.learnerDob = 'Enter a valid date of birth.';
       else if (age < 10 || age > 20) e.learnerDob = 'Please check the learner date of birth.';
     }
+    if (form.learnerDob && !e.learnerDob && !saIdDobMatches(form.learnerIdNumber, form.learnerDob)) e.learnerDob = 'Date of birth does not match the first six digits of the SA ID number. Please check both.';
     if (!form.guardianSurname.trim()) e.guardianSurname = 'Parent/guardian surname is required.';
     else if (!isValidPersonName(form.guardianSurname)) e.guardianSurname = 'Enter a valid surname (letters only).';
     if (!form.guardianFirstName.trim()) e.guardianFirstName = 'Parent/guardian first name is required.';
@@ -121,6 +127,7 @@ export default function HighSchoolApply() {
       window.scrollTo({ top: 0, behavior: 'smooth' });
     } catch (err) {
       setError(err.message || 'Could not submit application.');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
     } finally {
       setSubmitting(false);
     }
@@ -144,8 +151,8 @@ export default function HighSchoolApply() {
         <section className="page-hero">
           <div className="container">
             <p className="section-label">High School Application</p>
-            <h1>Application received.</h1>
-            <p>Thank you for applying to Plainview High School. Our admissions team will contact you.</p>
+            <h1>Application details saved.</h1>
+            <p>Contact admissions with your reference to confirm your application.</p>
           </div>
         </section>
         <section className="shop-section">
@@ -154,8 +161,8 @@ export default function HighSchoolApply() {
               <h2>What happens next</h2>
               <div className="order-next-steps" style={{ marginTop: 0 }}>
                 <div className="order-next-step"><span className="step-num">1</span><span><strong>Reference:</strong> {result.ref}. Keep this for your records.</span></div>
-                <div className="order-next-step"><span className="step-num">2</span><span>Our admissions team will review your application and contact you.</span></div>
-                <div className="order-next-step"><span className="step-num">3</span><span>Your documents were checked automatically. If we need anything else, we'll contact you.</span></div>
+                <div className="order-next-step"><span className="step-num">2</span><span>Contact admissions with your reference to confirm receipt and next steps.</span></div>
+                <div className="order-next-step"><span className="step-num">3</span><span>Documents are checked temporarily and are not sent to admissions. Contact admissions for a secure way to submit them.</span></div>
               </div>
               <div className="notice notice-info" style={{ marginTop: '20px' }}>
                 <strong>Campus:</strong> {campusLabel}. <strong>Grade:</strong> {form.gradeApplyingFor}.
@@ -187,7 +194,7 @@ export default function HighSchoolApply() {
           <div className="apply-layout">
             <form className="apply-form-wrap" onSubmit={handleSubmit} noValidate>
               <h2>Application form</h2>
-              <p className="form-lead">Fields marked with <span style={{ color: 'var(--clay-500)' }}>*</span> are required. Documents are checked automatically.</p>
+              <p className="form-lead">Fields marked with <span style={{ color: 'var(--clay-500)' }}>*</span> are required. Documents are checked automatically but are not sent to admissions. Contact admissions for a secure way to submit them.</p>
               {error && <div className="notice notice-error" style={{ marginBottom: '20px' }}>{error}</div>}
 
               <h3 className="form-section-title">Learner details</h3>
