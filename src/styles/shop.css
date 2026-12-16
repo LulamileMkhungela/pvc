@@ -308,13 +308,13 @@
 }
 .product-title {
   font-family: var(--serif);
-  font-size: clamp(2rem, 4vw, 3.2rem);
+  font-size: clamp(1.8rem, 3vw, 2.5rem);
   line-height: 1.15;
   color: var(--ink);
   margin-bottom: 18px;
 }
 .product-price-row { display: flex; align-items: baseline; gap: 14px; margin-bottom: 24px; flex-wrap: wrap; }
-.product-price { font-size: 28px; font-weight: 700; color: var(--green-900); }
+.product-price { font-size: 23px; font-weight: 700; color: var(--green-900); }
 .product-compare { font-size: 18px; color: var(--ink-300); text-decoration: line-through; }
 .product-desc {
   font-size: 16px;
@@ -410,7 +410,7 @@
   line-height: 52px;
   user-select: none;
 }
-.add-to-cart-btn { flex: 1; min-width: 200px; min-height: 52px; font-size: 13px; }
+.add-to-cart-btn { flex: 1; min-width: 200px; min-height: 44px; font-size: 12px; }
 
 .product-stock-note {
   font-size: 13px;
@@ -725,7 +725,7 @@
 .order-success-icon.failed { background: var(--danger-100); color: var(--danger); }
 .order-success-banner h1 {
   font-family: var(--serif);
-  font-size: clamp(2rem, 5vw, 3.2rem);
+  font-size: clamp(1.8rem, 3.5vw, 2.5rem);
   color: var(--ink);
   margin-bottom: 14px;
 }
@@ -809,7 +809,7 @@
 }
 .shop-hero h1 {
   font-family: var(--serif);
-  font-size: clamp(2.4rem, 5.8vw, 4.4rem);
+  font-size: clamp(2rem, 4vw, 3rem);
   line-height: 1.08;
   letter-spacing: -0.01em;
   margin-bottom: 22px;
@@ -899,7 +899,7 @@
 }
 .shop-help-banner h2 {
   font-family: var(--serif);
-  font-size: clamp(1.8rem, 4vw, 3rem);
+  font-size: clamp(1.7rem, 3vw, 2.4rem);
   line-height: 1.15;
   margin-bottom: 16px;
   max-width: 720px;

@@ -1,4 +1,5 @@
 import React, { useRef, useState } from 'react';
+import { apiUrl, apiUnavailable } from '../utils/api.js';
 
 function statusLabel(status) {
   if (status === 'verifying') return 'Verifying document...';
@@ -24,7 +25,7 @@ export default function DocUpload({
 
   async function handleFile(file) {
     if (!file) return;
-    if (import.meta.env.VITE_GITHUB_PAGES === 'true') { setStatus('fail'); setError('Document checks are unavailable in this static preview.'); onChange?.(null); return; }
+    if (apiUnavailable) { setStatus('fail'); setError('Document checks are unavailable in this static preview.'); onChange?.(null); return; }
     setError('');
     setStatus('verifying');
     setResult(null);
@@ -36,7 +37,7 @@ export default function DocUpload({
       if (fields.idNumber) fd.append('idNumber', fields.idNumber);
       if (fields.reference) fd.append('reference', fields.reference);
       if (fields.amount) fd.append('amount', String(fields.amount));
-      const res = await fetch('/api/verify-document', { method: 'POST', body: fd });
+      const res = await fetch(apiUrl('/api/verify-document'), { method: 'POST', body: fd });
       const data = await res.json().catch(() => ({}));
       if (!res.ok) throw new Error(data.error || 'Verification failed.');
       setResult(data);

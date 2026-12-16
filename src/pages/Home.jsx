@@ -77,14 +77,12 @@ export default function Home() {
                 <div className="hero-stat"><span className="num">Grades 8–12</span><span className="label">CAPS curriculum</span></div>
                 <div className="hero-stat"><span className="num">2027</span><span className="label">Applications open</span></div>
                 <div className="hero-stat"><span className="num">R100</span><span className="label">Application fee</span></div>
-                <div className="hero-stat"><span className="num">{campus.label}</span><span className="label">Selected campus</span></div>
               </>
             ) : (
               <>
                 <div className="hero-stat"><span className="num">DHET</span><span className="label">Registered</span></div>
                 <div className="hero-stat"><span className="num">N4–N6</span><span className="label">Business & Engineering</span></div>
                 <div className="hero-stat"><span className="num">R100</span><span className="label">Application fee</span></div>
-                <div className="hero-stat"><span className="num">{campus.label}</span><span className="label">Selected campus</span></div>
               </>
             )}
           </div>

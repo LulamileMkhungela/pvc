@@ -293,7 +293,7 @@ export default function ProductPage() {
             <div className="shop-section-header">
               <div>
                 <p className="section-label">You may also like</p>
-                <h2 className="section-heading" style={{ fontSize: 'clamp(1.8rem, 4vw, 2.6rem)' }}>More {divisionLabel.toLowerCase()} items.</h2>
+                <h2 className="section-heading" style={{ fontSize: 'clamp(1.6rem, 3vw, 2.25rem)' }}>More {divisionLabel.toLowerCase()} items.</h2>
               </div>
               <Link to="/shop" className="link-arrow">View all</Link>
             </div>

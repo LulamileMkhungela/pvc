@@ -99,7 +99,7 @@ export default function HighSchool() {
           <div className="split" style={{ minHeight: 'auto', border: '1px solid var(--line)', borderRadius: '4px', overflow: 'hidden' }}>
             <div className="split-content" style={{ background: 'var(--cream-warm)' }}>
               <p className="section-label">Grades &amp; admissions</p>
-              <h2 className="section-heading" style={{ fontSize: 'clamp(1.8rem, 4vw, 2.8rem)' }}>Enrolling for 2027.</h2>
+              <h2 className="section-heading" style={{ fontSize: 'clamp(1.6rem, 3vw, 2.25rem)' }}>Enrolling for 2027.</h2>
               <p className="section-lead">Applications are open for Grades 8–12 at Plainview High School. Give your child a strong start in a school that cares.</p>
               <div style={{ display: 'flex', flexDirection: 'column', gap: '0', marginTop: '8px' }}>
                 {[
@@ -122,7 +122,7 @@ export default function HighSchool() {
             </div>
             <div className="split-content">
               <p className="section-label">School uniform</p>
-              <h2 className="section-heading" style={{ fontSize: 'clamp(1.8rem, 4vw, 2.8rem)' }}>Get the official Plainview uniform online.</h2>
+              <h2 className="section-heading" style={{ fontSize: 'clamp(1.6rem, 3vw, 2.25rem)' }}>Get the official Plainview uniform online.</h2>
               <p className="section-lead">
                 Shop official Plainview High School uniforms, sportswear and stationery right here. Choose the right size, pay securely with Yoco, or pay at school when you collect.
               </p>

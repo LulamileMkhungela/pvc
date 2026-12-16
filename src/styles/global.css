@@ -50,7 +50,7 @@ html, body {
 body {
   margin: 0;
   font-family: var(--sans);
-  font-size: 16px;
+  font-size: 15px;
   line-height: 1.6;
   color: var(--ink);
   background: var(--cream);
@@ -118,7 +118,7 @@ table { border-collapse: collapse; width: 100%; }
 
 .section-heading {
   font-family: var(--serif);
-  font-size: clamp(1.75rem, 4vw, 2.8rem);
+  font-size: clamp(1.6rem, 3vw, 2.25rem);
   line-height: 1.15;
   letter-spacing: -0.01em;
   color: var(--ink);
@@ -139,10 +139,11 @@ table { border-collapse: collapse; width: 100%; }
   align-items: center;
   justify-content: center;
   gap: 10px;
-  padding: 16px 32px;
-  font-size: 13px;
+  min-height: 44px;
+  padding: 10px 20px;
+  font-size: 12px;
   font-weight: 700;
-  letter-spacing: 0.1em;
+  letter-spacing: 0.045em;
   text-transform: uppercase;
   border-radius: 3px;
   border: 1.5px solid transparent;
@@ -197,10 +198,10 @@ table { border-collapse: collapse; width: 100%; }
   background: transparent;
   color: var(--ink);
   border-color: var(--line);
-  padding: 14px 24px;
+  padding: 10px 18px;
 }
 .btn-ghost:hover { border-color: var(--green-900); color: var(--green-900); }
-.btn-sm { padding: 11px 20px; font-size: 12px; }
+.btn-sm { padding: 9px 16px; font-size: 12px; }
 .btn-block { width: 100%; }
 .btn:disabled,
 .btn[aria-disabled="true"] {
@@ -250,7 +251,7 @@ table { border-collapse: collapse; width: 100%; }
   border: 1px solid #D8D6CF;
   border-radius: 3px;
   transition: border-color var(--transition), box-shadow var(--transition);
-  min-height: 50px;
+  min-height: 46px;
 }
 .field textarea { min-height: 140px; resize: vertical; }
 .field input:focus,
@@ -328,7 +329,7 @@ table { border-collapse: collapse; width: 100%; }
 .page-hero {
   background: var(--green-900);
   color: var(--white);
-  padding: 72px 0 64px;
+  padding: 48px 0 46px;
   position: relative;
   overflow: hidden;
 }
@@ -343,23 +344,23 @@ table { border-collapse: collapse; width: 100%; }
   pointer-events: none;
 }
 .page-hero .container { position: relative; z-index: 2; }
-.page-hero .breadcrumb { color: rgba(255,255,255,0.65); margin-bottom: 24px; }
+.page-hero .breadcrumb { color: rgba(255,255,255,0.65); margin-bottom: 18px; }
 .page-hero .breadcrumb a:hover { color: var(--gold-400); }
 .page-hero .breadcrumb .sep { color: rgba(255,255,255,0.35); }
 .page-hero .breadcrumb .current { color: var(--white); }
-.page-hero .section-label { color: var(--gold-400); }
+.page-hero .section-label { color: var(--gold-400); font-size: 11px; line-height: 1.4; letter-spacing: 0.14em; margin-bottom: 14px; }
 .page-hero .section-label::before { background: var(--gold-400); }
 .page-hero h1 {
   font-family: var(--serif);
-  font-size: clamp(2.2rem, 5.5vw, 4rem);
+  font-size: clamp(2rem, 4vw, 3rem);
   line-height: 1.1;
   letter-spacing: -0.01em;
   margin-bottom: 20px;
   max-width: 900px;
 }
 .page-hero p {
-  font-size: 18px;
-  line-height: 1.8;
+  font-size: 16px;
+  line-height: 1.65;
   color: rgba(255,255,255,0.84);
   max-width: 700px;
 }
@@ -422,6 +423,6 @@ table { border-collapse: collapse; width: 100%; }
 }
 @media (max-width: 680px) {
   .container { width: min(100% - 40px, var(--max)); }
-  .page-hero { padding: 52px 0 48px; }
-  .btn { padding: 15px 24px; }
+  .page-hero { padding: 38px 0 36px; }
+  .btn { padding: 10px 16px; }
 }

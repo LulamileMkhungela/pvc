@@ -227,7 +227,7 @@ export default function Finance() {
           <div className="split" style={{ minHeight: 'auto', border: '1px solid var(--line)', borderRadius: '4px', overflow: 'hidden' }}>
             <div className="split-content">
               <p className="section-label">Payment options</p>
-              <h2 className="section-heading" style={{ fontSize: 'clamp(1.8rem,4vw,2.8rem)' }}>Ways to pay.</h2>
+              <h2 className="section-heading" style={{ fontSize: 'clamp(1.6rem,3vw,2.25rem)' }}>Ways to pay.</h2>
               <ul className="check-list">
                 <li><Check /> <span><strong>Campus payment</strong> — pay at the {campus.label} {divisionLabel.toLowerCase()} campus.</span></li>
                 <li><Check /> <span><strong>EFT / Bank deposit</strong> — banking details are provided on your invoice/acceptance letter.</span></li>
@@ -242,7 +242,7 @@ export default function Finance() {
             </div>
             <div className="split-content green">
               <p className="section-label light">Banking partner</p>
-              <h2 className="section-heading" style={{ fontSize: 'clamp(1.8rem,4vw,2.8rem)' }}>Capitec Education Finance.</h2>
+              <h2 className="section-heading" style={{ fontSize: 'clamp(1.6rem,3vw,2.25rem)' }}>Capitec Education Finance.</h2>
               <p className="section-lead">
                 Plainview’s Capitec education finance partnership helps eligible students/families fund studies.
               </p>
