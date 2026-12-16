@@ -140,17 +140,17 @@ export default function About() {
             {isHighSchool ? (
               <>
                 <div className="feature-card">
-                  <img src="/images/accreditation/dbe.svg" alt="Department of Basic Education" style={{ width: 56, height: 56, objectFit: 'contain', marginBottom: '12px' }} onError={(e)=>{e.currentTarget.style.display='none';}} />
+                  <img src="/images/accreditation/dbe.png" alt="Department of Basic Education" style={{ width: 56, height: 56, objectFit: 'contain', marginBottom: '12px' }} onError={(e)=>{e.currentTarget.style.display='none';}} />
                   <h3>DBE</h3>
                   <p>Registered with the Department of Basic Education (Basic Education).</p>
                 </div>
                 <div className="feature-card">
-                  <img src="/images/accreditation/umalusi.svg" alt="Umalusi" style={{ width: 56, height: 56, objectFit: 'contain', marginBottom: '12px' }} onError={(e)=>{e.currentTarget.style.display='none';}} />
+                  <img src="/images/accreditation/umalusi.png" alt="Umalusi" style={{ width: 56, height: 56, objectFit: 'contain', marginBottom: '12px' }} onError={(e)=>{e.currentTarget.style.display='none';}} />
                   <h3>Umalusi</h3>
                   <p>Quality assurance aligned to South African education standards.</p>
                 </div>
                 <div className="feature-card">
-                  <img src="/images/accreditation/cisco.svg" alt="Cisco" style={{ width: 56, height: 56, objectFit: 'contain', marginBottom: '12px' }} onError={(e)=>{e.currentTarget.style.display='none';}} />
+                  <img src="/images/accreditation/cisco.png" alt="Cisco" style={{ width: 56, height: 56, objectFit: 'contain', marginBottom: '12px' }} onError={(e)=>{e.currentTarget.style.display='none';}} />
                   <h3>Cisco</h3>
                   <p>Digital skills exposure and Cisco-aligned learning opportunities.</p>
                 </div>
@@ -163,22 +163,22 @@ export default function About() {
             ) : (
               <>
                 <div className="feature-card">
-                  <img src="/images/accreditation/dhet.svg" alt="DHET" style={{ width: 56, height: 56, objectFit: 'contain', marginBottom: '12px' }} onError={(e)=>{e.currentTarget.style.display='none';}} />
+                  <img src="/images/accreditation/dhet.webp" alt="DHET" style={{ width: 56, height: 56, objectFit: 'contain', marginBottom: '12px' }} onError={(e)=>{e.currentTarget.style.display='none';}} />
                   <h3>DHET</h3>
                   <p>Registered with the Department of Higher Education &amp; Training (Higher Education).</p>
                 </div>
                 <div className="feature-card">
-                  <img src="/images/accreditation/qcto.svg" alt="QCTO" style={{ width: 56, height: 56, objectFit: 'contain', marginBottom: '12px' }} onError={(e)=>{e.currentTarget.style.display='none';}} />
+                  <img src="/images/accreditation/qcto.png" alt="QCTO" style={{ width: 56, height: 56, objectFit: 'contain', marginBottom: '12px' }} onError={(e)=>{e.currentTarget.style.display='none';}} />
                   <h3>QCTO</h3>
                   <p>Occupational quality assurance aligned to QCTO requirements.</p>
                 </div>
                 <div className="feature-card">
-                  <img src="/images/accreditation/cisco.svg" alt="Cisco Networking Academy" style={{ width: 56, height: 56, objectFit: 'contain', marginBottom: '12px' }} onError={(e)=>{e.currentTarget.style.display='none';}} />
+                  <img src="/images/accreditation/cisco.png" alt="Cisco Networking Academy" style={{ width: 56, height: 56, objectFit: 'contain', marginBottom: '12px' }} onError={(e)=>{e.currentTarget.style.display='none';}} />
                   <h3>Cisco</h3>
                   <p>Cisco Networking Academy partner for IT and networking skills.</p>
                 </div>
                 <div className="feature-card">
-                  <img src="/images/accreditation/chieta.svg" alt="CHIETA" style={{ width: 72, height: 40, objectFit: 'contain', marginBottom: '12px' }} onError={(e)=>{e.currentTarget.style.display='none';}} />
+                  <img src="/images/accreditation/chieta.png" alt="CHIETA" style={{ width: 72, height: 40, objectFit: 'contain', marginBottom: '12px' }} onError={(e)=>{e.currentTarget.style.display='none';}} />
                   <h3>CHIETA</h3>
                   <p>Sector education and training alignment (as listed by Plainview).</p>
                 </div>

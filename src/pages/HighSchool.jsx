@@ -30,7 +30,7 @@ export default function HighSchool() {
           <h1>A strong foundation for a brighter future.</h1>
           <p>CAPS-aligned education for Grades 8–12 at the {campus.label} campus. Registered with the Department of Basic Education (DBE) with Umalusi quality assurance — a safe, supportive environment where every learner grows in confidence and academic excellence.</p>
           <div className="page-hero-actions">
-            <Link to="/apply/high-school" className="btn btn-gold">Apply for 2027</Link>
+            <Link to="/apply/high-school" className="btn btn-gold">Apply now</Link>
             <a href="/downloads/high-school-prospectus.html" download className="btn btn-outline-white">Download Prospectus</a>
             <Link to="/shop" className="btn btn-outline-white">Shop Uniforms</Link>
           </div>
@@ -116,7 +116,7 @@ export default function HighSchool() {
                 ))}
               </div>
               <div className="split-actions">
-                <Link to="/apply/high-school" className="btn btn-primary">Apply for High School</Link>
+                <Link to="/apply/high-school" className="btn btn-primary">Apply now</Link>
                 <a href="/downloads/high-school-prospectus.html" download className="btn btn-outline">Prospectus</a>
               </div>
             </div>

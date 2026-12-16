@@ -743,7 +743,7 @@ app.post('/api/contact', (req, res) => {
   if (!isValidEmail(email)) {
     return res.status(400).json({ error: 'Please enter a valid email address (e.g. name@example.com).' });
   }
-  if (phone && !isValidPhone(phone)) {
+  if ((subject === 'Request a callback' && !phone) || (phone && !isValidPhone(phone))) {
     return res.status(400).json({ error: 'Please enter a valid phone number.' });
   }
   const msg = cleanStr(message, 4000);
@@ -756,10 +756,12 @@ app.post('/api/contact', (req, res) => {
     email: cleanStr(email, 160).toLowerCase(),
     phone: cleanStr(phone || '', 40),
     subject: cleanStr(subject || 'General enquiry', 160),
+    campus: cleanStr(req.body.campus || '', 80),
+    division: cleanStr(req.body.division || '', 80),
     message: msg,
   }));
   console.log(`[contact] ${id} from ${email}`);
-  res.json({ ok: true, id, message: 'Thank you — your message has been received. We will get back to you within 1-2 working days.' });
+  res.json({ ok: true, id, message: 'Your message was saved in this preview, but it has not been delivered to admissions. Please use the contact details provided.' });
 });
 
 app.post('/api/applications', (req, res) => {

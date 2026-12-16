@@ -35,6 +35,10 @@ export default function Contact() {
       setError('Please enter a valid email address (e.g. name@example.com).');
       return;
     }
+    if (form.subject === 'Request a callback' && !phone) {
+      setError('Please enter your phone number for a callback.');
+      return;
+    }
     if (phone && (phone.replace(/\D/g, '').length < 7 || phone.replace(/\D/g, '').length > 15)) {
       setError('Please enter a valid phone number.');
       return;
@@ -109,32 +113,12 @@ export default function Contact() {
                 {contact.note && <div className="notice notice-info" style={{ marginTop: '16px' }}>{contact.note}</div>}
               </div>
 
-              <div className="contact-card" style={{ marginTop: '20px' }}>
-                <h3>Quick actions</h3>
-                <div className="contact-quick-actions">
-                  <a className="contact-quick-action" href={contact.whatsappLink} target="_blank" rel="noreferrer">
-                    <span className="cqa-icon cqa-wa" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor" width="20" height="20"><path d="M17.47 14.38c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.66.15-.2.3-.76.97-.94 1.16-.17.2-.35.22-.64.08-.3-.15-1.26-.46-2.4-1.48-.88-.79-1.48-1.76-1.65-2.06-.17-.3-.02-.46.13-.61.13-.13.3-.35.44-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.61-.91-2.2-.24-.58-.48-.5-.66-.5h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48 0 1.46 1.07 2.87 1.22 3.07.15.2 2.1 3.2 5.08 4.49.71.31 1.27.49 1.7.63.71.23 1.36.2 1.87.12.57-.09 1.76-.72 2.01-1.41.25-.7.25-1.29.17-1.41-.07-.12-.27-.2-.57-.35zM12.02 2a9.9 9.9 0 0 0-8.48 15.06L2.4 21.6l4.67-1.12A9.9 9.9 0 1 0 12.02 2zm0 18.03a8.1 8.1 0 0 1-4.13-1.13l-.3-.17-2.77.67.73-2.7-.2-.31a8.12 8.12 0 1 1 6.67 3.64z"/></svg></span>
-                    <span><strong>WhatsApp us</strong><span>Quick answers on WhatsApp</span></span>
-                  </a>
-                  <a className="contact-quick-action" href={`tel:${contact.phoneTel}`}>
-                    <span className="cqa-icon cqa-call" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" width="20" height="20"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.15 12.81 19.79 19.79 0 0 1 1.08 4.16 2 2 0 0 1 3.06 2h3a2 2 0 0 1 2 1.72c.13 1 .37 1.98.72 2.92a2 2 0 0 1-.45 2.11L7.09 10a16 16 0 0 0 6.91 6.91l1.27-1.27a2 2 0 0 1 2.11-.45c.94.35 1.92.59 2.92.72A2 2 0 0 1 22 17.92z"/></svg></span>
-                    <span><strong>Call us</strong><span>{contact.phone}</span></span>
-                  </a>
-                  <Link className="contact-quick-action" to="/apply">
-                    <span className="cqa-icon cqa-apply" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" width="20" height="20"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M16 13H8M16 17H8M10 9H8"/></svg></span>
-                    <span><strong>Apply online</strong><span>Start your application</span></span>
-                  </Link>
-                  <Link className="contact-quick-action" to="/shop">
-                    <span className="cqa-icon cqa-shop" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" width="20" height="20"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></svg></span>
-                    <span><strong>Shop</strong><span>Uniforms & stationery</span></span>
-                  </Link>
-                </div>
-              </div>
+
             </div>
 
             <div className="contact-card">
               <h3>Send us a message</h3>
-              <p style={{ fontSize: '15px', color: 'var(--ink-700)', lineHeight: '1.75', marginBottom: '24px' }}>We’ll get back to you within 1–2 working days. Your enquiry will be for the <strong>{campus.label}</strong> campus.</p>
+              <p style={{ fontSize: '15px', color: 'var(--ink-700)', lineHeight: '1.75', marginBottom: '24px' }}>Send a message about admissions, fees or other enquiries for <strong>{campus.label}</strong>. The preview cannot deliver messages to admissions; please use the contact details shown.</p>
 
               {error && <div className="notice notice-error" style={{ marginBottom: '18px' }}>{error}</div>}
               {success && <div className="notice notice-success" style={{ marginBottom: '18px' }}>{success}</div>}
@@ -150,8 +134,8 @@ export default function Contact() {
                     <input id="cemail" type="email" value={form.email} onChange={e=>set('email', e.target.value)} required maxLength={160} autoComplete="email" placeholder="you@example.com" />
                   </div>
                   <div className="field">
-                    <label className="field-label" htmlFor="cphone">Phone number</label>
-                    <input id="cphone" type="tel" value={form.phone} onChange={e=>set('phone', e.target.value)} minLength={7} maxLength={20} autoComplete="tel" placeholder="e.g. 079 123 4567" />
+                    <label className="field-label" htmlFor="cphone">Phone number {form.subject === 'Request a callback' && <span className="req">*</span>}</label>
+                    <input id="cphone" type="tel" required={form.subject === 'Request a callback'} value={form.phone} onChange={e=>set('phone', e.target.value)} minLength={7} maxLength={20} autoComplete="tel" placeholder="e.g. 079 123 4567" />
                   </div>
                 </div>
                 <div className="field">
@@ -159,6 +143,7 @@ export default function Contact() {
                   <select id="csubject" value={form.subject} onChange={e=>set('subject', e.target.value)}>
                     <option>General enquiry</option>
                     <option>Admissions</option>
+                    <option>Request a callback</option>
                     <option>Fees &amp; finance</option>
                     <option>Uniforms &amp; shop</option>
                     <option>Online learning</option>
