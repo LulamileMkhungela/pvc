@@ -1,9 +1,9 @@
 import React, { useRef, useState } from 'react';
-import { apiUrl, apiUnavailable } from '../utils/api.js';
+import { verifyLocalDocument } from '../utils/localDocument.js';
 
 function statusLabel(status) {
   if (status === 'verifying') return 'Verifying document...';
-  if (status === 'pass') return 'Verified';
+  if (status === 'pass') return 'Checks passed';
   if (status === 'fail') return 'Could not verify';
   return 'Not checked yet';
 }
@@ -22,28 +22,22 @@ export default function DocUpload({
   const [status, setStatus] = useState('idle'); // idle | verifying | pass | fail
   const [result, setResult] = useState(null);
   const [error, setError] = useState('');
+  const requestRef = useRef(0);
 
   async function handleFile(file) {
     if (!file) return;
-    if (apiUnavailable) { setStatus('fail'); setError('Document checks are unavailable in this static preview.'); onChange?.(null); return; }
+    const request = ++requestRef.current;
     setError('');
     setStatus('verifying');
     setResult(null);
     try {
-      const fd = new FormData();
-      fd.append('file', file);
-      fd.append('docType', docType);
-      if (fields.fullName) fd.append('fullName', fields.fullName);
-      if (fields.idNumber) fd.append('idNumber', fields.idNumber);
-      if (fields.reference) fd.append('reference', fields.reference);
-      if (fields.amount) fd.append('amount', String(fields.amount));
-      const res = await fetch(apiUrl('/api/verify-document'), { method: 'POST', body: fd });
-      const data = await res.json().catch(() => ({}));
-      if (!res.ok) throw new Error(data.error || 'Verification failed.');
+      const data = await verifyLocalDocument(file, docType, fields);
+      if (request !== requestRef.current) return;
       setResult(data);
       setStatus(data.verdict === 'pass' ? 'pass' : 'fail');
       onChange?.({ file, name: file.name, verdict: data.verdict, result: data });
     } catch (err) {
+      if (request !== requestRef.current) return;
       setStatus('fail');
       setError(err.message || 'Could not verify this document.');
       onChange?.({ file, name: file.name, verdict: 'fail', result: null, error: err.message });
@@ -56,6 +50,7 @@ export default function DocUpload({
   }
 
   function clear() {
+    requestRef.current++;
     setStatus('idle');
     setResult(null);
     setError('');
@@ -78,6 +73,7 @@ export default function DocUpload({
       </div>
       {value?.name && <div className="doc-file-name">File: {value.name}</div>}
       {error && <div className="field-error" style={{ marginTop: '8px' }}>{error}</div>}
+      {result && <p className="doc-upload-hint">Checked on this device. Automated checks can make mistakes and cannot establish authenticity or confirm payment.</p>}
       {result?.checks && (
         <div className="doc-checks">
           {result.checks.map((c, i) => (

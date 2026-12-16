@@ -1,3 +1,4 @@
+import { localCatalogue } from './localCatalogue.js';
 const isPages = import.meta.env.VITE_GITHUB_PAGES === 'true';
 const backend = (import.meta.env.VITE_API_BASE_URL || '').trim().replace(/\/+$/, '');
 export const apiUnavailable = isPages && !backend;
@@ -9,7 +10,7 @@ export function apiUrl(path) {
 function fixPublicAssets(value) {
   if (Array.isArray(value)) return value.map(fixPublicAssets);
   if (value && typeof value === 'object') return Object.fromEntries(Object.entries(value).map(([key, v]) => [key, fixPublicAssets(v)]));
-  if (isPages && typeof value === 'string' && value.startsWith('/images/')) return `${import.meta.env.BASE_URL}${value.slice(1)}`;
+  if (isPages && typeof value === 'string' && value.startsWith('/' + 'images/')) return `${import.meta.env.BASE_URL}${value.slice(1)}`;
   return value;
 }
 export async function api(path, options = {}) {
@@ -45,5 +46,8 @@ export async function api(path, options = {}) {
   }
 }
 
-export const get = (path) => api(path);
+export const get = (path) => {
+  if (apiUnavailable && /^\/api\/(products(?:[/?]|$)|categories(?:[?]|$))/.test(path)) return Promise.resolve().then(() => fixPublicAssets(localCatalogue(path)));
+  return api(path);
+};
 export const post = (path, body) => api(path, { method: 'POST', body: JSON.stringify(body) });
