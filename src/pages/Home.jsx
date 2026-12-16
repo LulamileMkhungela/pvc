@@ -97,39 +97,39 @@ export default function Home() {
             <div className="trust-track">
               {isHighSchool ? (
                 <>
-                  <span className="trust-item"><img src="/images/accreditation/dbe.svg" alt="Department of Basic Education" className="trust-logo" onError={(e)=>{e.currentTarget.style.display='none';}} /><span>Registered with DBE (Basic Education)</span></span>
-                  <span className="trust-item"><img src="/images/accreditation/umalusi.svg" alt="Umalusi" className="trust-logo" onError={(e)=>{e.currentTarget.style.display='none';}} /><span>Umalusi quality assurance</span></span>
-                  <span className="trust-item"><img src="/images/accreditation/cisco.svg" alt="Cisco" className="trust-logo" onError={(e)=>{e.currentTarget.style.display='none';}} /><span>Cisco digital skills</span></span>
+                  <span className="trust-item"><img src="/images/accreditation/dbe.png" alt="Department of Basic Education" className="trust-logo" onError={(e)=>{e.currentTarget.style.display='none';}} /><span>Registered with DBE (Basic Education)</span></span>
+                  <span className="trust-item"><img src="/images/accreditation/umalusi.png" alt="Umalusi" className="trust-logo" onError={(e)=>{e.currentTarget.style.display='none';}} /><span>Umalusi quality assurance</span></span>
+                  <span className="trust-item"><img src="/images/accreditation/cisco.png" alt="Cisco" className="trust-logo" onError={(e)=>{e.currentTarget.style.display='none';}} /><span>Cisco digital skills</span></span>
                 </>
               ) : (
                 <>
-                  <span className="trust-item"><img src="/images/accreditation/dhet.svg" alt="Department of Higher Education and Training" className="trust-logo" onError={(e)=>{e.currentTarget.style.display='none';}} /><span>Registered with DHET (Higher Education)</span></span>
-                  <span className="trust-item"><img src="/images/accreditation/qcto.svg" alt="QCTO" className="trust-logo" onError={(e)=>{e.currentTarget.style.display='none';}} /><span>QCTO-aligned programmes</span></span>
-                  <span className="trust-item"><img src="/images/accreditation/cisco.svg" alt="Cisco Networking Academy" className="trust-logo" onError={(e)=>{e.currentTarget.style.display='none';}} /><span>Cisco Networking Academy</span></span>
-                  <span className="trust-item"><img src="/images/accreditation/chieta.svg" alt="CHIETA" className="trust-logo" onError={(e)=>{e.currentTarget.style.display='none';}} /><span>CHIETA</span></span>
+                  <span className="trust-item"><img src="/images/accreditation/dhet.webp" alt="Department of Higher Education and Training" className="trust-logo" onError={(e)=>{e.currentTarget.style.display='none';}} /><span>Registered with DHET (Higher Education)</span></span>
+                  <span className="trust-item"><img src="/images/accreditation/qcto.png" alt="QCTO" className="trust-logo" onError={(e)=>{e.currentTarget.style.display='none';}} /><span>QCTO-aligned programmes</span></span>
+                  <span className="trust-item"><img src="/images/accreditation/cisco.png" alt="Cisco Networking Academy" className="trust-logo" onError={(e)=>{e.currentTarget.style.display='none';}} /><span>Cisco Networking Academy</span></span>
+                  <span className="trust-item"><img src="/images/accreditation/chieta.png" alt="CHIETA" className="trust-logo" onError={(e)=>{e.currentTarget.style.display='none';}} /><span>CHIETA</span></span>
                 </>
               )}
               <span className="trust-item">
-                <img src="https://plainviewcollege.lovable.app/assets/capitec-partners-DYAxcRsj.jpg" alt="Capitec" className="trust-logo trust-logo-photo" onError={(e)=>{e.currentTarget.style.display='none';}} />
+                <img src="/images/accreditation/capitec.png" alt="Capitec Bank" className="trust-logo" onError={(e)=>{e.currentTarget.style.display='none';}} />
                 <span>Capitec banking/education finance partner</span>
               </span>
               {/* duplicate set for seamless slideshow loop */}
               {isHighSchool ? (
                 <>
-                  <span className="trust-item" aria-hidden="true"><img src="/images/accreditation/dbe.svg" alt="" className="trust-logo" /><span>Registered with DBE (Basic Education)</span></span>
-                  <span className="trust-item" aria-hidden="true"><img src="/images/accreditation/umalusi.svg" alt="" className="trust-logo" /><span>Umalusi quality assurance</span></span>
-                  <span className="trust-item" aria-hidden="true"><img src="/images/accreditation/cisco.svg" alt="" className="trust-logo" /><span>Cisco digital skills</span></span>
+                  <span className="trust-item" aria-hidden="true"><img src="/images/accreditation/dbe.png" alt="" className="trust-logo" /><span>Registered with DBE (Basic Education)</span></span>
+                  <span className="trust-item" aria-hidden="true"><img src="/images/accreditation/umalusi.png" alt="" className="trust-logo" /><span>Umalusi quality assurance</span></span>
+                  <span className="trust-item" aria-hidden="true"><img src="/images/accreditation/cisco.png" alt="" className="trust-logo" /><span>Cisco digital skills</span></span>
                 </>
               ) : (
                 <>
-                  <span className="trust-item" aria-hidden="true"><img src="/images/accreditation/dhet.svg" alt="" className="trust-logo" /><span>Registered with DHET (Higher Education)</span></span>
-                  <span className="trust-item" aria-hidden="true"><img src="/images/accreditation/qcto.svg" alt="" className="trust-logo" /><span>QCTO-aligned programmes</span></span>
-                  <span className="trust-item" aria-hidden="true"><img src="/images/accreditation/cisco.svg" alt="" className="trust-logo" /><span>Cisco Networking Academy</span></span>
-                  <span className="trust-item" aria-hidden="true"><img src="/images/accreditation/chieta.svg" alt="" className="trust-logo" /><span>CHIETA</span></span>
+                  <span className="trust-item" aria-hidden="true"><img src="/images/accreditation/dhet.webp" alt="" className="trust-logo" /><span>Registered with DHET (Higher Education)</span></span>
+                  <span className="trust-item" aria-hidden="true"><img src="/images/accreditation/qcto.png" alt="" className="trust-logo" /><span>QCTO-aligned programmes</span></span>
+                  <span className="trust-item" aria-hidden="true"><img src="/images/accreditation/cisco.png" alt="" className="trust-logo" /><span>Cisco Networking Academy</span></span>
+                  <span className="trust-item" aria-hidden="true"><img src="/images/accreditation/chieta.png" alt="" className="trust-logo" /><span>CHIETA</span></span>
                 </>
               )}
               <span className="trust-item" aria-hidden="true">
-                <img src="https://plainviewcollege.lovable.app/assets/capitec-partners-DYAxcRsj.jpg" alt="" className="trust-logo trust-logo-photo" />
+                <img src="/images/accreditation/capitec.png" alt="" className="trust-logo" />
                 <span>Capitec banking/education finance partner</span>
               </span>
             </div>

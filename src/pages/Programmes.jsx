@@ -163,7 +163,7 @@ function ProgrammeCard({ cat, view }) {
                 {['business', 'engineering', 'it'].includes(cat.id) && <AdmissionGuidance course={course.name} />}
                 <p style={{ fontSize: '13px', margin: '0 0 4px', color: 'var(--ink-700)', lineHeight: '1.65' }}><strong>Course modules (not Grade 12 subjects):</strong> {course.subjects.join(', ')}.</p>
                 <p style={{ fontSize: '13px', margin: 0, color: 'var(--ink-700)', lineHeight: '1.65' }}><strong>Career/outcome:</strong> {course.careers}</p>
-                {['business', 'engineering', 'it'].includes(cat.id) && <Link className="link-btn" to={applicationLink(cat.id, course.name)}>Apply for {course.name}</Link>}
+                {['business', 'engineering', 'it'].includes(cat.id) && <Link className="link-btn" to={applicationLink(cat.id, course.name)}>Apply</Link>}
               </div>
             ))}
           </div>

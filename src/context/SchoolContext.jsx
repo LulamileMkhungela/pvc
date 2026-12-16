@@ -70,7 +70,7 @@ export const BANKING_PARTNER = {
   name: 'Capitec Education Finance',
   shortName: 'Capitec',
   logo: 'https://plainviewcollege.lovable.app/assets/capitec-partners-DYAxcRsj.jpg',
-  fallbackLogo: '/images/accreditation/capitec.svg',
+  fallbackLogo: '/images/accreditation/capitec.png',
   description: 'Education finance through Capitec, with up to R500,000 finance and up to 84 months to repay (subject to Capitec approval).',
   note: 'Get up to R500,000 finance with up to 84 months to repay through our Capitec education finance partnership.',
 };
@@ -102,14 +102,14 @@ export const TESTIMONIALS = [
 
 export const DIVISION_REGISTRATIONS = {
   college: [
-    { name: 'Department of Higher Education & Training', short: 'DHET', logo: '/images/accreditation/dhet.svg', note: 'Registered with the Department of Higher Education & Training (DHET).' },
-    { name: 'Quality Council for Trades and Occupations', short: 'QCTO', logo: '/images/accreditation/qcto.svg', note: 'QCTO-aligned occupational quality assurance.' },
-    { name: 'Cisco Networking Academy', short: 'Cisco', logo: '/images/accreditation/cisco.svg', note: 'Cisco Networking Academy / Cisco-aligned IT training.' },
-    { name: 'CHIETA', short: 'CHIETA', logo: '/images/accreditation/chieta.svg', note: 'CHIETA (sector education and training) — as listed by Plainview.' },
+    { name: 'Department of Higher Education & Training', short: 'DHET', logo: '/images/accreditation/dhet.webp', note: 'Registered with the Department of Higher Education & Training (DHET).' },
+    { name: 'Quality Council for Trades and Occupations', short: 'QCTO', logo: '/images/accreditation/qcto.png', note: 'QCTO-aligned occupational quality assurance.' },
+    { name: 'Cisco Networking Academy', short: 'Cisco', logo: '/images/accreditation/cisco.png', note: 'Cisco Networking Academy / Cisco-aligned IT training.' },
+    { name: 'CHIETA', short: 'CHIETA', logo: '/images/accreditation/chieta.png', note: 'CHIETA (sector education and training) — as listed by Plainview.' },
   ],
   highschool: [
-    { name: 'Department of Basic Education', short: 'DBE', logo: '/images/accreditation/dbe.svg', note: 'Registered with the Department of Basic Education (DBE).' },
-    { name: 'Umalusi', short: 'Umalusi', logo: '/images/accreditation/umalusi.svg', note: 'Quality assurance aligned to South African standards (Umalusi).' },
+    { name: 'Department of Basic Education', short: 'DBE', logo: '/images/accreditation/dbe.png', note: 'Registered with the Department of Basic Education (DBE).' },
+    { name: 'Umalusi', short: 'Umalusi', logo: '/images/accreditation/umalusi.png', note: 'Quality assurance aligned to South African standards (Umalusi).' },
   ],
 };
 

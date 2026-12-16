@@ -68,7 +68,7 @@ function CourseCard({ course, view }) {
           <p style={{ fontSize: '14px', marginBottom: '10px' }}><strong>Fee structure:</strong> R100 application fee (non-refundable). Tuition/registration fees depend on programme and level — contact admissions for the official fee schedule and payment plan.</p>
           <div style={{ display: 'flex', gap: '10px', flexWrap: 'wrap', marginTop: '14px' }}>
             <a className="btn btn-outline" href="/downloads/college-prospectus.html" download style={{ padding: '10px 14px', minHeight: 'auto' }}>Download prospectus</a>
-            <Link className="btn btn-primary" to={course.name.startsWith('Learnerships') ? '/contact' : applicationLink(course.name.includes('Engineering') ? 'engineering' : course.name.startsWith('Cisco') ? 'it' : 'business', course.name)} style={{ padding: '10px 14px', minHeight: 'auto' }}>Apply for this course</Link>
+            <Link className="btn btn-primary" to={course.name.startsWith('Learnerships') ? '/contact' : applicationLink(course.name.includes('Engineering') ? 'engineering' : course.name.startsWith('Cisco') ? 'it' : 'business', course.name)} style={{ padding: '10px 14px', minHeight: 'auto' }}>{course.name.startsWith('Learnerships') ? 'Enquire' : 'Apply'}</Link>
           </div>
         </div>
       )}
@@ -119,7 +119,7 @@ export default function College() {
           <h1>Accredited programmes for real-world careers.</h1>
           <p>Business, Engineering, IT and skills programmes for the {campus.label} campus. Registered with the Department of Higher Education &amp; Training (DHET), with QCTO-aligned quality assurance and Cisco Networking Academy IT training.</p>
           <div className="page-hero-actions">
-            <Link to="/apply/college" className="btn btn-gold">Apply for College</Link>
+            <Link to="/apply/college" className="btn btn-gold">Apply now</Link>
             <a href="/downloads/college-prospectus.html" download className="btn btn-outline-white">Download Prospectus</a>
           </div>
         </div>
