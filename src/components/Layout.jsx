@@ -41,7 +41,7 @@ export default function Layout() {
   return (
     <div className="app-shell">
       {isPages && apiStatus !== 'connected' && <div role="status" style={{ background: '#fff3cd', color: '#43310a', padding: '12px 20px', textAlign: 'center', fontSize: '14px' }}>
-        {apiStatus === 'checking' ? 'Checking connection to services…' : 'Website preview only: applications, document checks, orders and payments are unavailable because the server is not connected.'}
+        {apiStatus === 'checking' ? 'Checking connection to services…' : 'Website preview only: applications, orders and payments cannot be submitted because the server is not connected. Catalogue browsing and preliminary document checks work locally.'}
       </div>}
       <Header />
       <main className="main-content" id="main">
