@@ -26,7 +26,7 @@ const YOCO_SECRET_KEY = process.env.YOCO_SECRET_KEY || '';
 const YOCO_API_BASE = 'https://payments.yoco.com/api';
 
 // ---------- DB ----------
-const dataDir = path.join(ROOT, 'data');
+const dataDir = process.env.DATA_DIR ? path.resolve(process.env.DATA_DIR) : path.join(ROOT, 'data');
 if (!fs.existsSync(dataDir)) fs.mkdirSync(dataDir, { recursive: true });
 const db = new DatabaseSync(path.join(dataDir, 'plainview.db'));
 
@@ -182,12 +182,14 @@ function normaliseOrder(row) {
 
 // ---------- Yoco ----------
 async function createYocoCheckout(order, origin) {
+  const frontend = (process.env.FRONTEND_URL || origin).replace(/\/$/, '');
+  const routePrefix = process.env.FRONTEND_HASH_ROUTER === 'true' ? '/#' : '';
   const body = {
     amount: order.total_cents,
     currency: 'ZAR',
-    successUrl: `${origin}/payment/success?ref=${encodeURIComponent(order.ref)}`,
-    cancelUrl: `${origin}/payment/cancelled?ref=${encodeURIComponent(order.ref)}`,
-    failureUrl: `${origin}/payment/failed?ref=${encodeURIComponent(order.ref)}`,
+    successUrl: `${frontend}${routePrefix}/payment/success?ref=${encodeURIComponent(order.ref)}`,
+    cancelUrl: `${frontend}${routePrefix}/payment/cancelled?ref=${encodeURIComponent(order.ref)}`,
+    failureUrl: `${frontend}${routePrefix}/payment/failed?ref=${encodeURIComponent(order.ref)}`,
     metadata: {
       orderRef: order.ref,
       orderId: order.id,
@@ -260,6 +262,18 @@ function verifyYocoWebhook(req) {
 
 // ---------- app ----------
 const app = express();
+const allowedOrigins = new Set((process.env.ALLOWED_ORIGINS || '').split(',').map(s => s.trim()).filter(Boolean));
+app.use('/api', (req, res, next) => {
+  const origin = req.get('Origin');
+  if (origin && allowedOrigins.has(origin)) {
+    res.set('Access-Control-Allow-Origin', origin);
+    res.vary('Origin');
+    res.set('Access-Control-Allow-Methods', 'GET, POST, OPTIONS');
+    res.set('Access-Control-Allow-Headers', 'Content-Type');
+  }
+  if (req.method === 'OPTIONS') return res.sendStatus(origin && allowedOrigins.has(origin) ? 204 : 403);
+  next();
+});
 
 app.use(express.json({
   limit: '1mb',
@@ -466,9 +480,11 @@ app.post('/api/payments/yoco/create', async (req, res) => {
     }
 
     const origin = getOrigin(req);
+    if (IS_PROD && (!process.env.FRONTEND_URL || !process.env.YOCO_WEBHOOK_SECRET)) return res.status(503).json({ error: 'Online payment is not configured.' });
 
     // Demo mode when no key configured: return a local simulated checkout URL
     if (!YOCO_SECRET_KEY) {
+      if (IS_PROD) return res.status(503).json({ error: 'Online payment is not configured.' });
       const demoUrl = `${origin}/payment/demo?ref=${encodeURIComponent(row.ref)}`;
       updateOrderPayment.run({
         payment_status: 'pending',
@@ -515,6 +531,7 @@ app.post('/api/payments/yoco/create', async (req, res) => {
           detail: yocoErr.payload,
         });
       }
+      if (IS_PROD) return res.status(502).json({ error: 'Unable to reach the payment provider. Please try again.' });
       // Network/allowlist failures (common in restricted sandboxes): fall back to demo mode.
       const demoUrl = `${origin}/payment/demo?ref=${encodeURIComponent(row.ref)}`;
       updateOrderPayment.run({
@@ -544,7 +561,8 @@ app.post('/api/payments/yoco/create', async (req, res) => {
 // ---------- payments: Yoco webhook ----------
 app.post('/api/payments/yoco/webhook', (req, res) => {
   try {
-    // If a webhook secret is configured, verify signature.
+    // Never accept unsigned webhook events in production.
+    if (IS_PROD && !process.env.YOCO_WEBHOOK_SECRET) return res.status(503).json({ error: 'Payment webhook is not configured.' });
     if (process.env.YOCO_WEBHOOK_SECRET) {
       const v = verifyYocoWebhook(req);
       if (!v.ok) {
@@ -620,6 +638,7 @@ app.post('/api/payments/yoco/webhook', (req, res) => {
 
 // ---------- payments: demo confirm (sandbox-safe) ----------
 app.post('/api/payments/demo/complete', (req, res) => {
+  if (IS_PROD) return res.status(404).json({ error: 'Not found.' });
   const { ref, outcome } = req.body || {};
   const row = ref ? getOrderByRef.get(ref) : null;
   if (!row) return res.status(404).json({ error: 'Order not found.' });

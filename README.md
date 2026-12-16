@@ -65,7 +65,7 @@ POST https://your-domain.com/api/payments/yoco/webhook
 
 Recommended webhook events: `payment.succeeded`, `payment.failed`.
 
-> **Note:** If `YOCO_SECRET_KEY` is not set (or the Yoco API is unreachable in a restricted environment), the checkout falls back to a built-in demo payment screen so the full order flow can be tested end-to-end. Set `YOCO_SECRET_KEY` in production for real payments.
+> **Note:** Demo checkout is available only in development. Production requires Yoco credentials, a webhook secret, and a configured frontend URL; failures do not fall back to simulated payments.
 
 ## Cash on Delivery (COD)
 
@@ -100,3 +100,9 @@ data/
 GitHub Pages must be configured in repository **Settings → Pages → Build and deployment → Source: GitHub Actions**. Once this workflow reaches `main`, it builds and deploys the static preview to `/pvc/`. This deployment uses hash-based routes so navigation and refreshes work on Pages. To test the Pages build locally, run `VITE_GITHUB_PAGES=true npm run build` and serve `dist` under `/pvc/`.
 
 **Pages is a static preview only.** It does not host Express, SQLite, document verification, application submissions, products, orders, or payment endpoints. Use a separately deployed backend and appropriate secure integration for a live service; do not rely on Pages to accept applications or payments. The regular `npm run dev` and server production build retain the usual routes and backend.
+
+### Connecting a separately hosted API
+
+This repository includes the connection plumbing but **does not deploy a backend**. Run the Express server on a trusted HTTPS host with Node 22 and persistent, backed-up storage; configure `DATA_DIR` for that storage. Restrict `ALLOWED_ORIGINS` to the frontend origin (for example, `https://lulamilemkhungela.github.io`). Set `FRONTEND_URL` to the full Pages site URL and `FRONTEND_HASH_ROUTER=true` for Yoco return links. Set the GitHub Actions repository variable `VITE_API_BASE_URL` to the backend's public HTTPS origin, then redeploy Pages. Never put secrets in a `VITE_` variable.
+
+This is not a production-readiness guarantee: applications currently save form details but not the uploaded documents, there is no admissions portal or notification, OCR is not authoritative and is not enforced server-side, and access controls, abuse protection, data security and backup policies need review. Configure Yoco's server-side secret and webhook secret before using online payment, and test real provider callbacks; production rejects unsigned webhooks and disables the demo payment endpoint. Do not accept real applications or payments until deployment, privacy and end-to-end testing are complete.

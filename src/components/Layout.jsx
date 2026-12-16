@@ -1,8 +1,9 @@
-import React from 'react';
+import React, { useEffect, useState } from 'react';
 import { Outlet, useLocation } from 'react-router-dom';
 import Header from './Header.jsx';
 import Footer from './Footer.jsx';
 import { useSchool } from '../context/SchoolContext.jsx';
+import { apiUnavailable, get } from '../utils/api.js';
 import '../styles/layout.css';
 
 function WhatsAppFloat() {
@@ -28,10 +29,19 @@ function WhatsAppFloat() {
 export default function Layout() {
   const { pathname } = useLocation();
   const isCheckout = pathname.startsWith('/checkout');
+  const isPages = import.meta.env.VITE_GITHUB_PAGES === 'true';
+  const [apiStatus, setApiStatus] = useState(isPages ? 'checking' : 'same-origin');
+  useEffect(() => {
+    if (!isPages) return;
+    if (apiUnavailable) { setApiStatus('unavailable'); return; }
+    let active = true;
+    get('/api/health').then(data => { if (active) setApiStatus(data?.ok ? 'connected' : 'unavailable'); }).catch(() => { if (active) setApiStatus('unavailable'); });
+    return () => { active = false; };
+  }, [isPages]);
   return (
     <div className="app-shell">
-      {import.meta.env.VITE_GITHUB_PAGES === 'true' && <div role="status" style={{ background: '#fff3cd', color: '#43310a', padding: '12px 20px', textAlign: 'center', fontSize: '14px' }}>
-        Website preview only: GitHub Pages cannot process applications, document checks, orders or payments. These services require a separate server.
+      {isPages && apiStatus !== 'connected' && <div role="status" style={{ background: '#fff3cd', color: '#43310a', padding: '12px 20px', textAlign: 'center', fontSize: '14px' }}>
+        {apiStatus === 'checking' ? 'Checking connection to services…' : 'Website preview only: applications, document checks, orders and payments are unavailable because the server is not connected.'}
       </div>}
       <Header />
       <main className="main-content" id="main">

@@ -10,12 +10,12 @@
 .topbar-inner {
   width: min(100% - 48px, 1520px);
   margin-inline: auto;
-  min-height: 44px;
+  min-height: 40px;
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 16px;
-  padding: 8px 0;
+  padding: 4px 0;
 }
 .topbar-left, .topbar-right {
   display: flex;
@@ -46,11 +46,11 @@
 .header-inner {
   width: min(100% - 48px, 1520px);
   margin-inline: auto;
-  min-height: 84px;
+  min-height: 68px;
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 24px;
+  gap: 16px;
 }
 .brand {
   display: inline-flex;
@@ -93,8 +93,8 @@
   gap: 4px;
 }
 .main-nav a {
-  padding: 10px 14px;
-  font-size: 14px;
+  padding: 10px 10px;
+  font-size: 13px;
   font-weight: 500;
   color: var(--ink-700);
   transition: color var(--transition);
@@ -107,8 +107,8 @@
   content: '';
   position: absolute;
   bottom: 4px;
-  left: 14px;
-  right: 14px;
+  left: 10px;
+  right: 10px;
   height: 2px;
   background: var(--gold-500);
   border-radius: 2px;
@@ -126,8 +126,8 @@
 }
 .cart-trigger {
   position: relative;
-  width: 46px;
-  height: 46px;
+  width: 44px;
+  height: 44px;
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -155,7 +155,7 @@
   border-radius: 20px;
   border: 2px solid var(--white);
 }
-.header-apply { padding: 14px 24px; }
+.header-apply { padding: 10px 18px; }
 
 .mobile-toggle {
   display: none;
@@ -221,7 +221,7 @@
 @media (max-width: 520px) {
   .topbar-right .hide-small { display: none; }
   .brand-name span { display: none; }
-  .header-inner { min-height: 74px; gap: 14px; }
+  .header-inner { min-height: 64px; gap: 12px; }
 }
 
 /* ==================== FOOTER ==================== */
@@ -429,13 +429,13 @@
 .topbar-select option { color: #1a1a1a; background: #fff; }
 
 .brand-logo-img {
-  height: 62px;
+  height: 50px;
   width: auto;
   display: block;
   object-fit: contain;
 }
 @media (max-width: 680px) {
-  .brand-logo-img { height: 52px; }
+  .brand-logo-img { height: 44px; }
   .topbar-context-label { display: none; }
   .topbar-select { padding: 6px 28px 6px 8px; font-size: 11px; }
 }

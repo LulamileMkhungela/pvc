@@ -22,7 +22,7 @@ export default function Apply() {
           <div className="cards-2" style={{ maxWidth: '1080px', margin: '0 auto' }}>
             <div className="feature-card" style={{ padding: '40px 36px' }}>
               <p className="pill" style={{ marginBottom: '18px', display: 'inline-flex' }}>2027 Applications</p>
-              <h2 style={{ fontFamily: 'var(--serif)', fontSize: '34px', lineHeight: 1.2, marginBottom: '14px', color: 'var(--ink)' }}>High School Applications</h2>
+              <h2 style={{ fontFamily: 'var(--serif)', fontSize: '26px', lineHeight: 1.2, marginBottom: '14px', color: 'var(--ink)' }}>High School Applications</h2>
               <p style={{ fontSize: '16px', lineHeight: '1.8', color: 'var(--ink-700)', marginBottom: '24px' }}>
                 Apply for Grades 8–12 at Plainview High School. CAPS-aligned curriculum, caring educators and a safe, supportive environment.
               </p>
@@ -40,7 +40,7 @@ export default function Apply() {
 
             <div className="feature-card" style={{ padding: '40px 36px' }}>
               <p className="pill pill-gold" style={{ marginBottom: '18px', display: 'inline-flex' }}>2027 Applications</p>
-              <h2 style={{ fontFamily: 'var(--serif)', fontSize: '34px', lineHeight: 1.2, marginBottom: '14px', color: 'var(--ink)' }}>College Applications</h2>
+              <h2 style={{ fontFamily: 'var(--serif)', fontSize: '26px', lineHeight: 1.2, marginBottom: '14px', color: 'var(--ink)' }}>College Applications</h2>
               <p style={{ fontSize: '16px', lineHeight: '1.8', color: 'var(--ink-700)', marginBottom: '24px' }}>
                 Apply for Business (18 months) or Engineering (9 months) programmes at the {campus.label} campus, or study online.
               </p>
