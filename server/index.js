@@ -12,6 +12,8 @@ import multer from 'multer';
 import { products, categories } from './products.js';
 import { verifyDocument } from './verify.js';
 import { saIdDobMatches } from '../src/utils/identity.js';
+import { schoolGrades } from '../src/utils/schoolGrade.js';
+import { programmeCourses } from '../src/utils/programmeSelection.js';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
@@ -760,6 +762,16 @@ app.post('/api/applications', (req, res) => {
   }
   if (!isValidPhone(phone)) {
     return res.status(400).json({ error: 'Please enter a valid phone number.' });
+  }
+  if (applicationType !== 'college' && applicationType !== 'highschool') {
+    return res.status(400).json({ error: 'Please select a valid application type.' });
+  }
+  if (applicationType === 'highschool' && !schoolGrades.includes(payload.gradeApplyingFor)) {
+    return res.status(400).json({ error: 'Please select a grade from Grade 8 to Grade 12.' });
+  }
+  if (applicationType === 'college') {
+    const courses = Object.hasOwn(programmeCourses, payload.programmeCategory) ? programmeCourses[payload.programmeCategory] : [];
+    if (!courses.includes(payload.course)) return res.status(400).json({ error: 'Please select a valid programme and course.' });
   }
   const applicantId = applicationType === 'highschool' ? payload.learnerIdNumber : payload.idNumber;
   const applicantDob = applicationType === 'highschool' ? payload.learnerDob : payload.dateOfBirth;

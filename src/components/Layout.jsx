@@ -30,6 +30,9 @@ export default function Layout() {
   const isCheckout = pathname.startsWith('/checkout');
   return (
     <div className="app-shell">
+      {import.meta.env.VITE_GITHUB_PAGES === 'true' && <div role="status" style={{ background: '#fff3cd', color: '#43310a', padding: '12px 20px', textAlign: 'center', fontSize: '14px' }}>
+        Website preview only: GitHub Pages cannot process applications, document checks, orders or payments. These services require a separate server.
+      </div>}
       <Header />
       <main className="main-content" id="main">
         <Outlet />

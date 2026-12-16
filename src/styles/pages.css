@@ -534,3 +534,5 @@
 .school-detail-buttons .school-detail-note { margin: 0 0 4px; }
 .school-detail-back { display: inline-block; margin-top: 4px; }
 @media (max-width: 500px) { .school-subject-list { grid-template-columns: 1fr; } .school-subject-group { padding: 18px; } }
+
+.school-card-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: auto; }
