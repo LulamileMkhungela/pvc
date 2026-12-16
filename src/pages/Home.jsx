@@ -49,7 +49,7 @@ export default function Home() {
       {/* HERO */}
       <section className="hero">
         <div className="hero-media">
-          <img src={heroImage} alt={heroAlt} onError={(e) => { if (isHighSchool) hideUnavailablePhoto(e); else { e.currentTarget.onerror = null; e.currentTarget.src = heroFallback; } }} />
+          <img src={heroImage} alt={heroAlt} fetchPriority="high" decoding="async" onError={(e) => { if (isHighSchool) hideUnavailablePhoto(e); else { e.currentTarget.onerror = null; e.currentTarget.src = heroFallback; } }} />
           <div className="hero-overlay" />
         </div>
         <div className="container hero-content">
@@ -198,7 +198,7 @@ export default function Home() {
       {/* ABOUT / WHY - context aware */}
       <section className="split">
         <div className="split-media">
-          <img src={aboutImage} alt={aboutAlt} onError={(e) => { e.currentTarget.onerror = null; if (isHighSchool) hideUnavailablePhoto(e); else e.currentTarget.src = aboutFallback; }} />
+          <img src={aboutImage} alt={aboutAlt} loading="lazy" decoding="async" onError={(e) => { e.currentTarget.onerror = null; if (isHighSchool) hideUnavailablePhoto(e); else e.currentTarget.src = aboutFallback; }} />
           <div className="split-media-overlay" />
         </div>
         <div className="split-content">

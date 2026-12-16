@@ -2,6 +2,7 @@ import React, { useEffect, useMemo, useState } from 'react';
 import { Link, useNavigate, useParams } from 'react-router-dom';
 import { get } from '../utils/api.js';
 import { formatPrice } from '../utils/format.js';
+import { productImagesForColor } from '../utils/productImages.js';
 import { useCart } from '../context/CartContext.jsx';
 import { useSchool } from '../context/SchoolContext.jsx';
 import ProductCard from '../components/ProductCard.jsx';
@@ -67,7 +68,7 @@ export default function ProductPage() {
       slug: product.slug,
       name: product.name,
       priceCents: product.priceCents,
-      image: product.image,
+      image: productImagesForColor(product, selectedColor).images[0] || product.image,
       size: needsSize ? selectedSize : (product.sizes?.[0] === 'One Size' ? 'One Size' : null),
       variant: selectedColor || null,
       qty,
@@ -103,10 +104,7 @@ export default function ProductPage() {
 
   function handleSave() {
     if (!product) return;
-    if (needsSize && !selectedSize) {
-      setSizeError('Select a size first so we can save the right item.');
-      return;
-    }
+    if (!validateSelection()) return;
     saveForLater(buildItem());
     setNotice(`${product.name} was saved for later. You can find it in your cart.`);
     window.setTimeout(() => setNotice(''), 3500);
@@ -127,7 +125,7 @@ export default function ProductPage() {
     );
   }
 
-  const images = product.images && product.images.length > 0 ? product.images : [product.image];
+  const { images, matched: colorImageMatched } = productImagesForColor(product, selectedColor);
   const hasSale = product.compareAtCents && product.compareAtCents > product.priceCents;
   const sizeGuide = needsSize
     ? 'Choose the size that gives a comfortable fit. If you are unsure, WhatsApp us or visit the campus for help.'
@@ -148,8 +146,9 @@ export default function ProductPage() {
             <div className="product-gallery-main">
               {product.isNew && <span className="product-badge badge-new">New</span>}
               {hasSale && <span className="product-badge badge-sale" style={{ left: product.isNew ? '72px' : '14px' }}>Sale</span>}
-              <img src={images[activeImage]} alt={product.name} onError={(e) => { e.currentTarget.src = '/images/hero/shop-uniform.jpg'; }} />
+              <img src={images[activeImage] || images[0]} alt={`${product.name}${selectedColor && colorImageMatched ? ` in ${selectedColor}` : ''}`} onError={(e) => { e.currentTarget.src = '/images/hero/shop-uniform.jpg'; }} />
             </div>
+            {needsColor && selectedColor && <p className="field-hint" aria-live="polite">{colorImageMatched ? `Illustrative preview: ${selectedColor}. Actual product may differ.` : `Colour preview for ${selectedColor} is not available; the standard image is shown.`}</p>}
             {images.length > 1 && (
               <div className="product-gallery-thumbs">
                 {images.map((img, idx) => (
@@ -181,9 +180,9 @@ export default function ProductPage() {
                   <span>Colour</span>
                   <span>{selectedColor || 'Select a colour'}</span>
                 </div>
-                <div className="color-options">
+                <div className="color-options" role="radiogroup" aria-label="Select colour">
                   {product.colors.map(c => (
-                    <button key={c} type="button" className={`color-pill ${selectedColor === c ? 'selected' : ''}`} onClick={() => { setSelectedColor(c); setSizeError(''); }}>
+                    <button key={c} type="button" role="radio" aria-checked={selectedColor === c} className={`color-pill ${selectedColor === c ? 'selected' : ''}`} onClick={() => { setSelectedColor(c); setActiveImage(0); setSizeError(''); }}>
                       {c}
                     </button>
                   ))}
@@ -205,7 +204,6 @@ export default function ProductPage() {
                   ))}
                 </div>
                 {sizeGuide && <p className="field-hint" style={{ marginTop: '10px' }}>{sizeGuide}</p>}
-                {sizeError && <p className="field-error" style={{ marginTop: '10px' }}>{sizeError}</p>}
               </div>
             )}
 
@@ -215,6 +213,7 @@ export default function ProductPage() {
               </div>
             )}
 
+            {sizeError && <p className="field-error" role="alert" style={{ marginTop: '10px' }}>{sizeError}</p>}
             <div className="product-purchase-row">
               <div className="qty-control" aria-label="Quantity">
                 <button type="button" className="qty-btn" onClick={() => setQty(q => Math.max(1, q - 1))} aria-label="Decrease quantity" disabled={qty <= 1}><IconMinus /></button>

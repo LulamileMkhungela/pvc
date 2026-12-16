@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from 'react';
+import React, { Suspense, useEffect, useState } from 'react';
 import { Outlet, useLocation } from 'react-router-dom';
 import Header from './Header.jsx';
 import Footer from './Footer.jsx';
@@ -45,7 +45,7 @@ export default function Layout() {
       </div>}
       <Header />
       <main className="main-content" id="main">
-        <Outlet />
+        <Suspense fallback={<div className="container route-loading" role="status">Loading page…</div>}><Outlet /></Suspense>
       </main>
       <Footer />
       {!isCheckout && <WhatsAppFloat />}

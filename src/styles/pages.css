@@ -543,3 +543,10 @@
 
 .school-fees-section { margin-top: 40px; padding-top: 28px; border-top: 1px solid var(--line); scroll-margin-top: 100px; }
 #school-fees-heading { scroll-margin-top: 110px; }
+
+@media (max-width: 640px) {
+  .trust-bar-inner { align-items: flex-start; flex-direction: column; gap: 12px; }
+  .trust-marquee { width: 100%; }
+  .hero-content { padding-top: 64px; }
+  .hero-actions { gap: 10px; }
+}
