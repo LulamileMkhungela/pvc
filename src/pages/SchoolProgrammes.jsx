@@ -1,5 +1,5 @@
 import React from 'react';
-import { Link, useParams } from 'react-router-dom';
+import { Link, Navigate, useParams } from 'react-router-dom';
 import { useSchool } from '../context/SchoolContext.jsx';
 import { schoolProgrammes, rewriteProgrammes } from '../utils/schoolProgrammes.js';
 import { downloadSchoolDocument } from '../utils/schoolDownloads.js';
@@ -7,7 +7,6 @@ import { HIGH_SCHOOL_PHOTO, hideUnavailablePhoto } from '../utils/schoolPhotos.j
 import '../styles/pages.css';
 
 function Availability({ item }) {
-  if (item.availability === 'partial') return <p className="form-hint">Grades 8–9 are included in the existing high-school application. Grade 7 availability is not confirmed.</p>;
   if (item.availability === 'not-confirmed') return <p className="form-hint"><strong>Concept only:</strong> this offering is not confirmed as available at Plainview.</p>;
   return null;
 }
@@ -18,7 +17,7 @@ function SchoolCard({ item }) {
       <p className="section-label">{item.phase}</p><h3>{item.name}</h3><p>{item.description}</p>
       <Availability item={item} />
       <p><strong>Example fee:</strong> R{item.price.toLocaleString('en-ZA')} / month</p>
-      <Link className="btn btn-outline" to={`/school/programmes/${item.slug}`}>View details</Link>
+      <div className="school-card-actions"><Link className="btn btn-outline" to={`/school/programmes/${item.slug}`}>View details</Link>{item.grade && <Link className="btn btn-primary" to={`/apply/high-school?grade=${encodeURIComponent(item.grade)}`}>Apply for {item.grade}</Link>}</div>
     </div>
   </article>;
 }
@@ -28,7 +27,7 @@ function SchoolIntro({ title, description, campus }) {
     <p className="section-label">{campus.label} · School programmes</p><h1>{title}</h1><p>{description}</p>
   </div></section>;
 }
-function FeeNotice() { return <div className="notice notice-info" style={{ margin: '0 0 24px' }}><strong>Example information:</strong> Fees and subject combinations are illustrative placeholders, not official fees or confirmed offerings. Additional grades and rewrite options are concepts, not confirmed Plainview programmes.</div>; }
+function FeeNotice() { return <div className="notice notice-info" style={{ margin: '0 0 24px' }}><strong>Example information:</strong> Fees and subject combinations are illustrative placeholders, not official fees or confirmed offerings. Rewrite options are concepts, not confirmed Plainview programmes.</div>; }
 export function SchoolProgrammeList({ rewrite = false }) {
   const { campus, isHighSchool } = useSchool();
   const items = rewrite ? rewriteProgrammes : schoolProgrammes;
@@ -51,6 +50,7 @@ export function SchoolProgrammeDetail() {
   const { campus, isHighSchool, contact } = useSchool();
   const item = [...schoolProgrammes, ...rewriteProgrammes].find(p => p.slug === slug);
   if (!campus.hasHighSchool || !isHighSchool) return <section className="shop-section"><div className="container"><h1>School programmes</h1><p>Switch to an available High School campus to view school programmes.</p></div></section>;
+  if (slug === 'grade-7-9') return <Navigate to="/programmes" replace />;
   if (!item) return <section className="shop-section"><div className="container"><h1>Programme not found</h1><Link to="/programmes">View school programmes</Link></div></section>;
   const isRewrite = item.phase === 'Rewrite / upgrade';
   return <div><SchoolIntro campus={campus} title={item.name} description={item.description} />
@@ -71,7 +71,6 @@ export function SchoolProgrammeDetail() {
           <p className="school-detail-note">Illustrative only; not an official quote or payment instruction.</p>
           <div className="school-detail-buttons">
             {item.availability === 'existing' && <Link className="btn btn-primary" to={`/apply/high-school?grade=${encodeURIComponent(item.grade)}`}>Apply for {item.name}</Link>}
-            {item.availability === 'partial' && <><Link className="btn btn-primary" to="/apply/high-school?grade=Grade%208">Apply for Grade 8</Link><Link className="btn btn-outline" to="/apply/high-school?grade=Grade%209">Apply for Grade 9</Link></>}
             {item.availability === 'not-confirmed' && <><a className="btn btn-primary" href={`${contact.whatsappLink}?text=${encodeURIComponent(`Hello, I would like to enquire about applying for ${item.name}.`)}`} target="_blank" rel="noreferrer">Enquire about applying</a><p className="school-detail-note">Applications are not available for this unconfirmed option.</p></>}
             <button type="button" className="btn btn-outline" onClick={() => downloadSchoolDocument(item, campus, 'brochure')}>Download brochure</button>
             <button type="button" className="btn btn-outline" onClick={() => downloadSchoolDocument(item, campus, 'fees')}>Download school fees</button>

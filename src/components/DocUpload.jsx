@@ -24,6 +24,7 @@ export default function DocUpload({
 
   async function handleFile(file) {
     if (!file) return;
+    if (import.meta.env.VITE_GITHUB_PAGES === 'true') { setStatus('fail'); setError('Document checks are unavailable in this static preview.'); onChange?.(null); return; }
     setError('');
     setStatus('verifying');
     setResult(null);

@@ -4,6 +4,7 @@ import { post } from '../utils/api.js';
 import { useSchool } from '../context/SchoolContext.jsx';
 import DocUpload from '../components/DocUpload.jsx';
 import { saIdDobMatches } from '../utils/identity.js';
+import { schoolGrades, gradeFromSearch } from '../utils/schoolGrade.js';
 import '../styles/pages.css';
 
 function isValidEmail(v) { return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(String(v || '').trim()); }
@@ -32,8 +33,7 @@ export default function HighSchoolApply() {
   const { campus, contact, division, setDivision } = useSchool();
   const { search } = useLocation();
   const [form, setForm] = useState(() => {
-    const grade = new URLSearchParams(search).get('grade');
-    return { ...initial, gradeApplyingFor: ['Grade 8', 'Grade 9', 'Grade 10', 'Grade 11', 'Grade 12'].includes(grade) ? grade : '' };
+    return { ...initial, gradeApplyingFor: gradeFromSearch(search) };
   });
   const [submitting, setSubmitting] = useState(false);
   const [error, setError] = useState('');
@@ -202,7 +202,7 @@ export default function HighSchoolApply() {
                 <label className="field-label" htmlFor="grade">Grade applying for <span className="req">*</span></label>
                 <select id="grade" value={form.gradeApplyingFor} onChange={e=>set('gradeApplyingFor', e.target.value)} required>
                   <option value="">Select grade</option>
-                  <option>Grade 8</option><option>Grade 9</option><option>Grade 10</option><option>Grade 11</option><option>Grade 12</option>
+                  {schoolGrades.map(grade => <option key={grade}>{grade}</option>)}
                 </select>
                 {fieldErrors.gradeApplyingFor && <p className="field-error">{fieldErrors.gradeApplyingFor}</p>}
               </div>

@@ -1,4 +1,5 @@
 export async function api(path, options = {}) {
+  if (import.meta.env.VITE_GITHUB_PAGES === 'true') throw new Error('This preview cannot process requests. Applications, the shop and payments require a connected server.');
   const controller = new AbortController();
   const timeout = setTimeout(() => controller.abort(), 30000);
   try {

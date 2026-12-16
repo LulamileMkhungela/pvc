@@ -94,3 +94,9 @@ data/
 - **Mthatha Campus:** 047 065 0109 / 079 704 8825 / mthatha@plainviewcollege.co.za
 - **High School:** 047 050 4420 / 081 871 4796 / pvc.high@plainviewcollege.co.za
 - **WhatsApp:** 079 704 8825
+
+### GitHub Pages preview
+
+GitHub Pages must be configured in repository **Settings → Pages → Build and deployment → Source: GitHub Actions**. Once this workflow reaches `main`, it builds and deploys the static preview to `/pvc/`. This deployment uses hash-based routes so navigation and refreshes work on Pages. To test the Pages build locally, run `VITE_GITHUB_PAGES=true npm run build` and serve `dist` under `/pvc/`.
+
+**Pages is a static preview only.** It does not host Express, SQLite, document verification, application submissions, products, orders, or payment endpoints. Use a separately deployed backend and appropriate secure integration for a live service; do not rely on Pages to accept applications or payments. The regular `npm run dev` and server production build retain the usual routes and backend.
