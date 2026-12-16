@@ -1,6 +1,7 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
 import { useSchool } from '../context/SchoolContext.jsx';
+import { HIGH_SCHOOL_PHOTO, hideUnavailablePhoto } from '../utils/schoolPhotos.js';
 import '../styles/pages.css';
 
 function CheckIcon() {
@@ -11,13 +12,13 @@ export default function About() {
   const { campusId, campus, isHighSchool, divisionLabel, brandName, testimonials, contact } = useSchool();
 
   const heroImg = isHighSchool
-    ? '/images/hero/highschool-learners.jpg'
+    ? HIGH_SCHOOL_PHOTO
     : (campusId === 'mthatha'
       ? 'https://plainviewcollege.lovable.app/assets/campus-car-Czx72nJM.jpg'
       : '/images/hero/college-workshop.jpg');
   const heroFallback = isHighSchool ? '/images/hero/highschool-learners.jpg' : '/images/hero/college-workshop.jpg';
   const storyImg = isHighSchool
-    ? '/images/hero/about-community.jpg'
+    ? HIGH_SCHOOL_PHOTO
     : (campusId === 'mthatha'
       ? 'https://plainviewcollege.lovable.app/assets/hero-students-DKpPWNKM.jpg'
       : '/images/hero/hero-students.jpg');
@@ -40,7 +41,7 @@ export default function About() {
 
       <section className="split">
         <div className="split-media">
-          <img src={heroImg} alt={isHighSchool ? `Plainview High School ${campus.label}` : `Plainview College ${campus.label} campus`} onError={(e) => { e.currentTarget.onerror = null; e.currentTarget.src = heroFallback; }} />
+          <img src={heroImg} alt={isHighSchool ? `Plainview High School ${campus.label}` : `Plainview College ${campus.label} campus`} onError={(e) => { e.currentTarget.onerror = null; if (isHighSchool) hideUnavailablePhoto(e); else e.currentTarget.src = heroFallback; }} />
         </div>
         <div className="split-content">
           <p className="section-label">Our story</p>
@@ -91,7 +92,7 @@ export default function About() {
 
       <section className="split reverse">
         <div className="split-media">
-          <img src={storyImg} alt={isHighSchool ? 'Supportive school environment' : `Plainview College students at ${campus.label}`} onError={(e) => { e.currentTarget.onerror = null; e.currentTarget.src = storyFallback; }} />
+          <img src={storyImg} alt={isHighSchool ? 'Supportive school environment' : `Plainview College students at ${campus.label}`} onError={(e) => { e.currentTarget.onerror = null; if (isHighSchool) hideUnavailablePhoto(e); else e.currentTarget.src = storyFallback; }} />
         </div>
         <div className="split-content">
           <p className="section-label">Why {brandName}</p>

@@ -1,5 +1,5 @@
 import React, { useEffect } from 'react';
-import { Routes, Route, useLocation } from 'react-router-dom';
+import { Routes, Route, useLocation, Navigate } from 'react-router-dom';
 import Layout from './components/Layout.jsx';
 import Home from './pages/Home.jsx';
 import About from './pages/About.jsx';
@@ -22,6 +22,8 @@ import PaymentCancelled from './pages/PaymentCancelled.jsx';
 import PaymentFailed from './pages/PaymentFailed.jsx';
 import PaymentDemo from './pages/PaymentDemo.jsx';
 import News from './pages/News.jsx';
+import Gallery from './pages/Gallery.jsx';
+import { SchoolProgrammeList, SchoolProgrammeDetail } from './pages/SchoolProgrammes.jsx';
 import Contact from './pages/Contact.jsx';
 import NotFound from './pages/NotFound.jsx';
 
@@ -44,6 +46,9 @@ export default function App() {
           <Route path="/college" element={<College />} />
           <Route path="/high-school" element={<HighSchool />} />
           <Route path="/programmes" element={<Programmes />} />
+          <Route path="/school/full-time" element={<Navigate to="/programmes" replace />} />
+          <Route path="/school/rewrite" element={<SchoolProgrammeList rewrite />} />
+          <Route path="/school/programmes/:slug" element={<SchoolProgrammeDetail />} />
           <Route path="/study-online" element={<StudyOnline />} />
           <Route path="/finance" element={<Finance />} />
           <Route path="/apply" element={<Apply />} />
@@ -60,6 +65,7 @@ export default function App() {
           <Route path="/payment/failed" element={<PaymentFailed />} />
           <Route path="/payment/demo" element={<PaymentDemo />} />
           <Route path="/news" element={<News />} />
+          <Route path="/gallery" element={<Gallery />} />
           <Route path="/contact" element={<Contact />} />
           <Route path="*" element={<NotFound />} />
         </Route>

@@ -4,6 +4,7 @@ import { get } from '../utils/api.js';
 import ProductCard from '../components/ProductCard.jsx';
 import { IconArrowRight, IconShield, IconTruck, IconStore, IconBook, IconUsers, IconAward } from '../components/Icons.jsx';
 import { useSchool } from '../context/SchoolContext.jsx';
+import { HIGH_SCHOOL_PHOTO, hideUnavailablePhoto } from '../utils/schoolPhotos.js';
 import '../styles/pages.css';
 import '../styles/shop.css';
 
@@ -25,22 +26,22 @@ export default function Home() {
   }, [campusId, division]);
 
   const heroImage = isHighSchool
-    ? '/images/hero/highschool-learners.jpg'
+    ? HIGH_SCHOOL_PHOTO
     : (campusId === 'mthatha'
       ? 'https://plainviewcollege.lovable.app/assets/hero-students-DKpPWNKM.jpg'
       : '/images/hero/hero-students.jpg');
   const heroFallback = '/images/hero/hero-students.jpg';
   const heroAlt = isHighSchool
-    ? 'Plainview High School learners in South Africa'
+    ? 'Image published for High School on the Plainview website'
     : `Plainview College students at ${campus.label} campus`;
   const aboutImage = isHighSchool
-    ? '/images/hero/about-community.jpg'
+    ? HIGH_SCHOOL_PHOTO
     : (campusId === 'mthatha'
       ? 'https://plainviewcollege.lovable.app/assets/campus-car-Czx72nJM.jpg'
       : '/images/hero/college-workshop.jpg');
   const aboutFallback = isHighSchool ? '/images/hero/about-community.jpg' : '/images/hero/college-workshop.jpg';
   const aboutAlt = isHighSchool
-    ? 'South African learners in a supportive school environment'
+    ? 'Image published for High School on the Plainview website'
     : `Plainview College ${campus.label} campus`;
 
   return (
@@ -48,7 +49,7 @@ export default function Home() {
       {/* HERO */}
       <section className="hero">
         <div className="hero-media">
-          <img src={heroImage} alt={heroAlt} onError={(e) => { e.currentTarget.onerror = null; e.currentTarget.src = heroFallback; }} />
+          <img src={heroImage} alt={heroAlt} onError={(e) => { if (isHighSchool) hideUnavailablePhoto(e); else { e.currentTarget.onerror = null; e.currentTarget.src = heroFallback; } }} />
           <div className="hero-overlay" />
         </div>
         <div className="container hero-content">
@@ -199,7 +200,7 @@ export default function Home() {
       {/* ABOUT / WHY - context aware */}
       <section className="split">
         <div className="split-media">
-          <img src={aboutImage} alt={aboutAlt} onError={(e) => { e.currentTarget.onerror = null; e.currentTarget.src = aboutFallback; }} />
+          <img src={aboutImage} alt={aboutAlt} onError={(e) => { e.currentTarget.onerror = null; if (isHighSchool) hideUnavailablePhoto(e); else e.currentTarget.src = aboutFallback; }} />
           <div className="split-media-overlay" />
         </div>
         <div className="split-content">
@@ -253,7 +254,7 @@ export default function Home() {
               <>
                 <div className="programme-card">
                   <div className="programme-card-media">
-                    <img src="/images/hero/highschool-learners.jpg" alt="High school learners at Plainview" loading="lazy" onError={(e)=>{e.currentTarget.onerror=null; e.currentTarget.src='/images/hero/about-community.jpg';}} />
+                    <img src={HIGH_SCHOOL_PHOTO} alt="Image published for High School on the Plainview website" loading="lazy" onError={hideUnavailablePhoto} />
                     <span className="pill">Grades 8–12</span>
                   </div>
                   <div className="programme-card-body">
@@ -289,7 +290,7 @@ export default function Home() {
                 </div>
                 <div className="programme-card">
                   <div className="programme-card-media">
-                    <img src="/images/hero/about-community.jpg" alt="School community at Plainview" loading="lazy" onError={(e)=>{e.currentTarget.onerror=null; e.currentTarget.src='/images/hero/highschool-learners.jpg';}} />
+                    <img src={HIGH_SCHOOL_PHOTO} alt="Image published for High School on the Plainview website" loading="lazy" onError={hideUnavailablePhoto} />
                     <span className="pill">2027</span>
                   </div>
                   <div className="programme-card-body">

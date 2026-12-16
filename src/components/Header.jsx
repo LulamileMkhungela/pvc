@@ -6,7 +6,9 @@ import { useSchool, campusList } from '../context/SchoolContext.jsx';
 const navItems = [
   { to: '/about', label: 'About' },
   { to: '/programmes', label: 'Programmes' },
+  { to: '/school/rewrite', label: 'Matric Rewrite', schoolOnly: true },
   { to: '/shop', label: 'Shop', shop: true },
+  { to: '/gallery', label: 'Gallery' },
   { to: '/news', label: 'News' },
   { to: '/contact', label: 'Contact' },
 ];
@@ -89,7 +91,7 @@ export default function Header() {
           </Link>
 
           <nav className="main-nav" aria-label="Primary navigation">
-            {navItems.map(item => (
+            {navItems.filter(item => !item.schoolOnly || division === 'highschool').map(item => (
               <NavLink
                 key={item.to}
                 to={item.to}
@@ -134,7 +136,7 @@ export default function Header() {
               </select>
             </label>
           </div>
-          {navItems.map(item => (
+          {navItems.filter(item => !item.schoolOnly || division === 'highschool').map(item => (
             <NavLink key={item.to} to={item.to} className={({ isActive }) => isActive ? 'active' : ''}>
               {item.label}
             </NavLink>

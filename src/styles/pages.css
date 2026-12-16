@@ -501,3 +501,36 @@
 .fees-table td { color: var(--ink-700); }
 .fees-table td strong { color: var(--ink-900); }
 .fees-table tbody tr:hover { background: #fafbfc; }
+
+.gallery-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr)); gap: 20px; }
+.gallery-grid figure { margin: 0; }
+.gallery-grid img { display: block; width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: 6px; }
+.gallery-grid figcaption { margin-top: 8px; color: var(--ink-500); font-size: 14px; }
+.school-programme-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr)); gap: 20px; }
+.school-programme-card { padding: 0; overflow: hidden; display: flex; flex-direction: column; }
+.school-programme-img img { display: block; width: 100%; aspect-ratio: 16 / 9; object-fit: cover; }
+.school-programme-content { padding: 22px; display: flex; flex: 1; flex-direction: column; align-items: flex-start; gap: 8px; }
+.school-programme-content .btn { margin-top: auto; }
+.school-detail-layout { display: grid; grid-template-columns: minmax(0, 2fr) minmax(230px, 1fr); gap: 32px; }
+.school-subjects { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 8px 24px; margin: 16px 0 28px; padding-left: 20px; }
+@media (max-width: 700px) { .school-detail-layout { grid-template-columns: 1fr; } }
+.school-detail-main { min-width: 0; }
+.school-subjects-intro { margin-bottom: 22px; }
+.school-subjects-intro h2 { margin: 4px 0 8px; }
+.school-subjects-intro p:last-child { color: var(--ink-700); }
+.school-subject-group { padding: 22px 24px; border: 1px solid var(--line); border-radius: 8px; background: #fff; margin-bottom: 16px; }
+.school-subject-heading { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; padding-bottom: 14px; border-bottom: 1px solid var(--line); }
+.school-subject-heading h3 { margin: 0; font-size: 18px; }
+.school-subject-heading span { font-size: 13px; color: var(--ink-500); }
+.school-subject-list { list-style: none; padding: 0; margin: 18px 0 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px 20px; }
+.school-subject-list li { display: flex; align-items: baseline; gap: 10px; line-height: 1.5; color: var(--ink-700); }
+.school-subject-list li span { color: var(--green-900); font-weight: 700; flex: none; }
+.school-detail-actions { border: 1px solid var(--line); border-radius: 8px; padding: 24px; align-self: start; background: var(--cream-warm, #faf9f5); }
+.school-detail-price { font-size: 28px; font-weight: 700; line-height: 1.2; margin: 8px 0; }
+.school-detail-price span { font-size: 14px; font-weight: 400; }
+.school-detail-note { color: var(--ink-700); font-size: 13px; line-height: 1.55; margin: 10px 0 16px; }
+.school-detail-buttons { display: flex; flex-direction: column; gap: 10px; margin-top: 20px; }
+.school-detail-buttons .btn { width: 100%; text-align: center; justify-content: center; }
+.school-detail-buttons .school-detail-note { margin: 0 0 4px; }
+.school-detail-back { display: inline-block; margin-top: 4px; }
+@media (max-width: 500px) { .school-subject-list { grid-template-columns: 1fr; } .school-subject-group { padding: 18px; } }

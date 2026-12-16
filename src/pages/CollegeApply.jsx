@@ -1,22 +1,12 @@
+import AdmissionGuidance from '../components/AdmissionGuidance.jsx';
 import React, { useMemo, useState } from 'react';
-import { Link } from 'react-router-dom';
+import { Link, useLocation } from 'react-router-dom';
+import { programmeCourses, selectionFromSearch } from '../utils/programmeSelection.js';
 import { post } from '../utils/api.js';
 import { useSchool, campusList } from '../context/SchoolContext.jsx';
 import DocUpload from '../components/DocUpload.jsx';
+import { saIdDobMatches } from '../utils/identity.js';
 import '../styles/pages.css';
-
-const businessCourses = [
-  'Management Assistant (N4–N6)',
-  'Financial Management (N4–N6)',
-  'Public Management (N4–N6)',
-  'Public Relations (N4–N6)',
-  'Business Management (N4–N6)',
-  'Human Resource Management (N4–N6)',
-];
-const engineeringCourses = [
-  'Electrical Engineering (N4–N6)',
-  'Mechanical Engineering (N4–N6)',
-];
 
 function isValidEmail(v) { return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(String(v || '').trim()); }
 function cleanPhone(v) { return String(v || '').replace(/[\s()-]/g, ''); }
@@ -53,7 +43,8 @@ const initial = (campusId) => ({
 
 export default function CollegeApply() {
   const { campusId, campus, brandName, contact, division } = useSchool();
-  const [form, setForm] = useState(() => initial(campusId));
+  const { search } = useLocation();
+  const [form, setForm] = useState(() => ({ ...initial(campusId), ...selectionFromSearch(search) }));
   const [submitting, setSubmitting] = useState(false);
   const [error, setError] = useState('');
   const [fieldErrors, setFieldErrors] = useState({});
@@ -67,10 +58,7 @@ export default function CollegeApply() {
   function setDoc(key, value) { setDocs(p => ({ ...p, [key]: value })); }
 
   const courseOptions = useMemo(() => {
-    if (form.programmeCategory === 'Business Studies') return businessCourses;
-    if (form.programmeCategory === 'Engineering Studies') return engineeringCourses;
-    if (form.programmeCategory === 'IT / Online') return ['Cisco IT / Networking (Online)'];
-    return [];
+    return programmeCourses[form.programmeCategory] || [];
   }, [form.programmeCategory]);
 
   const fullName = `${form.firstName} ${form.surname}`.trim();
@@ -102,6 +90,7 @@ export default function CollegeApply() {
         if (age > 100) e.dateOfBirth = 'Please check the date of birth.';
       }
     }
+    if (form.dateOfBirth && !e.dateOfBirth && !saIdDobMatches(form.idNumber, form.dateOfBirth)) e.dateOfBirth = 'Date of birth does not match the first six digits of the SA ID number. Please check both.';
     if (!form.email.trim()) e.email = 'Email address is required.';
     else if (!isValidEmail(form.email)) e.email = 'Enter a valid email address.';
     if (!form.phone.trim()) e.phone = 'Phone number is required.';
@@ -150,6 +139,7 @@ export default function CollegeApply() {
       window.scrollTo({ top: 0, behavior: 'smooth' });
     } catch (err) {
       setError(err.message || 'Could not submit application.');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
     } finally {
       setSubmitting(false);
     }
@@ -161,8 +151,8 @@ export default function CollegeApply() {
         <section className="page-hero">
           <div className="container">
             <p className="section-label">College Application</p>
-            <h1>Application received.</h1>
-            <p>Thank you for applying to Plainview College. Our admissions team will review your application and contact you.</p>
+            <h1>Application details saved.</h1>
+            <p>Contact admissions with your reference to confirm your application.</p>
           </div>
         </section>
         <section className="shop-section">
@@ -171,8 +161,8 @@ export default function CollegeApply() {
               <h2>What happens next</h2>
               <div className="order-next-steps" style={{ marginTop: 0 }}>
                 <div className="order-next-step"><span className="step-num">1</span><span><strong>Reference:</strong> {result.ref}. Keep this for your records.</span></div>
-                <div className="order-next-step"><span className="step-num">2</span><span>Our admissions team will review your application and contact you within 48 hours (working days).</span></div>
-                <div className="order-next-step"><span className="step-num">3</span><span>Your uploaded documents were checked automatically. If we need anything else, we’ll contact you.</span></div>
+                <div className="order-next-step"><span className="step-num">2</span><span>Contact admissions with your reference to confirm receipt and next steps.</span></div>
+                <div className="order-next-step"><span className="step-num">3</span><span>Documents are checked temporarily and are not sent to admissions. Contact admissions for a secure way to submit them.</span></div>
               </div>
               <div className="notice notice-info" style={{ marginTop: '20px' }}>
                 <strong>Selected campus:</strong> {(campusList.find(c=>c.id===form.campus)||campus).label}. <strong>Course:</strong> {form.course}.
@@ -207,7 +197,7 @@ export default function CollegeApply() {
           <div className="apply-layout">
             <form className="apply-form-wrap" onSubmit={handleSubmit} noValidate>
               <h2>Application form</h2>
-              <p className="form-lead">Fields marked with <span style={{ color: 'var(--clay-500)' }}>*</span> are required. Documents are checked automatically for key details.</p>
+              <p className="form-lead">Fields marked with <span style={{ color: 'var(--clay-500)' }}>*</span> are required. Documents are checked automatically for key details but are not sent to admissions. Contact admissions for a secure way to submit them.</p>
 
               {error && <div className="notice notice-error" style={{ marginBottom: '20px' }}>{error}</div>}
 
@@ -250,7 +240,7 @@ export default function CollegeApply() {
               <div className="field-row">
                 <div className="field">
                   <label className="field-label" htmlFor="progCat">Programme area <span className="req">*</span></label>
-                  <select id="progCat" value={form.programmeCategory} onChange={e=>{ set('programmeCategory', e.target.value); set('course',''); }} required>
+                  <select id="progCat" value={form.programmeCategory} onChange={e=>{ set('programmeCategory', e.target.value); set('course',''); set('level',''); }} required>
                     <option value="">Select programme area</option>
                     <option>Business Studies</option>
                     <option>Engineering Studies</option>
@@ -267,12 +257,13 @@ export default function CollegeApply() {
                   {fieldErrors.course && <p className="field-error">{fieldErrors.course}</p>}
                 </div>
               </div>
+              {form.course && <AdmissionGuidance course={form.course} />}
               <div className="field-row">
                 <div className="field">
                   <label className="field-label" htmlFor="level">Level <span className="req">*</span></label>
                   <select id="level" value={form.level} onChange={e=>set('level',e.target.value)} required>
                     <option value="">Select level</option>
-                    <option>N4</option><option>N5</option><option>N6</option><option>N4–N6 (Full programme)</option>
+                    {form.programmeCategory === 'IT / Online' ? <option>Certificate / Short programme</option> : <><option>N4</option><option>N5</option><option>N6</option><option>N4–N6 (Full programme)</option></>}
                   </select>
                   {fieldErrors.level && <p className="field-error">{fieldErrors.level}</p>}
                 </div>

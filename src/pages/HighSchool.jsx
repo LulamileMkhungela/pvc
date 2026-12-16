@@ -1,6 +1,7 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
 import { useSchool } from '../context/SchoolContext.jsx';
+import { HIGH_SCHOOL_PHOTO, hideUnavailablePhoto } from '../utils/schoolPhotos.js';
 import '../styles/pages.css';
 
 function CheckIcon() {
@@ -38,7 +39,7 @@ export default function HighSchool() {
 
       <section className="split">
         <div className="split-media">
-          <img src="/images/hero/highschool-learners.jpg" alt="South African high school learners in uniform smiling on campus" />
+          <img src={HIGH_SCHOOL_PHOTO} alt="Image published for High School on the Plainview website" onError={hideUnavailablePhoto} />
         </div>
         <div className="split-content">
           <p className="section-label">Welcome to Plainview High School</p>
@@ -136,6 +137,18 @@ export default function HighSchool() {
                 <Link to="/shop" className="btn btn-outline">Visit Shop</Link>
               </div>
             </div>
+          </div>
+        </div>
+      </section>
+
+      <section className="shop-section">
+        <div className="container">
+          <p className="section-label">Explore learning pathways</p>
+          <h2 className="section-heading">School programmes, grade by grade.</h2>
+          <p className="section-lead">Explore full-time grades, example subjects and fees, and concept matric rewrite pathways. Additional grades and rewrite options are not confirmed Plainview offerings.</p>
+          <div className="split-actions">
+            <Link className="btn btn-primary" to="/programmes">View school programmes</Link>
+            <Link className="btn btn-outline" to="/school/rewrite">Matric rewrite</Link>
           </div>
         </div>
       </section>

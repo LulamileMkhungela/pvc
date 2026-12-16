@@ -11,6 +11,7 @@ import http from 'http';
 import multer from 'multer';
 import { products, categories } from './products.js';
 import { verifyDocument } from './verify.js';
+import { saIdDobMatches } from '../src/utils/identity.js';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
@@ -742,7 +743,9 @@ app.post('/api/contact', (req, res) => {
 
 app.post('/api/applications', (req, res) => {
   const payload = req.body || {};
-  const { applicationType, firstName, surname, email, phone } = payload;
+  const { applicationType, email, phone } = payload;
+  const firstName = applicationType === 'highschool' ? payload.guardianFirstName : payload.firstName;
+  const surname = applicationType === 'highschool' ? payload.guardianSurname : payload.surname;
   if (!applicationType || !firstName || !surname || !email || !phone) {
     return res.status(400).json({ error: 'Please complete the required fields (name, surname, email, phone).' });
   }
@@ -758,14 +761,10 @@ app.post('/api/applications', (req, res) => {
   if (!isValidPhone(phone)) {
     return res.status(400).json({ error: 'Please enter a valid phone number.' });
   }
-  // Basic ID number validation when provided (SA ID is 13 digits)
-  const idNumber = cleanStr(payload.idNumber || payload.id_number || '', 20);
-  if (idNumber && !/^\d{13}$/.test(idNumber.replace(/\s/g, ''))) {
-    // allow passport-like values but reject obvious junk
-    const digits = idNumber.replace(/\D/g,'');
-    if (digits.length > 0 && digits.length < 6) {
-      return res.status(400).json({ error: 'Please enter a valid ID/passport number.' });
-    }
+  const applicantId = applicationType === 'highschool' ? payload.learnerIdNumber : payload.idNumber;
+  const applicantDob = applicationType === 'highschool' ? payload.learnerDob : payload.dateOfBirth;
+  if (!saIdDobMatches(applicantId, applicantDob)) {
+    return res.status(400).json({ error: 'The date of birth does not match the SA ID number. Please check both.' });
   }
   const id = nanoid(10);
   const ref = `APP-${new Date().toISOString().slice(0,10).replace(/-/g,'')}-${nanoid(5).toUpperCase()}`;
@@ -788,7 +787,7 @@ app.post('/api/applications', (req, res) => {
   res.json({
     ok: true,
     ref,
-    message: 'Your application has been received. Our admissions team will review it and contact you within 48 hours. Please note the R100 application fee is payable as per the instructions sent to your email.',
+    message: 'Your application details were saved. Contact admissions with your reference to confirm receipt and arrange secure document submission.',
   });
 });
 
